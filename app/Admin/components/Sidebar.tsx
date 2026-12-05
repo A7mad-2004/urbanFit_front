@@ -14,18 +14,17 @@ export default function Sidebar({ isOpen, closeSidebar }: SidebarProps) {
   const router = useRouter();
 
   const handleLogout = async () => {
-    const token = localStorage.getItem("token") || sessionStorage.getItem("token");
     try {
-      await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/logout`, {}, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/logout`,
+        {},
+        {
+          withCredentials: true,
+        },
+      );
     } catch (error) {
       console.error("خطأ في تسجيل الخروج", error);
     } finally {
-      localStorage.removeItem("token");
-      localStorage.removeItem("role");
-      sessionStorage.removeItem("token");
-      sessionStorage.removeItem("role");
       router.push("/login");
     }
   };
@@ -42,13 +41,13 @@ export default function Sidebar({ isOpen, closeSidebar }: SidebarProps) {
   return (
     <aside className={`sidebar ${isOpen ? "open" : ""}`}>
       <div className="sidebar-brand">
-         Urban<span>Fit</span>
+        Urban<span>Fit</span>
       </div>
       <ul className="sidebar-menu">
         {menuItems.map((item) => (
           <li key={item.path}>
-            <Link 
-              href={item.path} 
+            <Link
+              href={item.path}
               className={pathname.startsWith(item.path) ? "active" : ""}
               onClick={closeSidebar}
             >

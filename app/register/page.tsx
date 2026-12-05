@@ -1,6 +1,5 @@
 "use client";
 
-
 import { useState, FormEvent, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image"; //
@@ -8,7 +7,7 @@ import axios from "axios";
 import Link from "next/link";
 // import error from "next/dist/api/error";
 
- function RegisterPage() {
+function RegisterPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const errorapi = searchParams.get("error");
@@ -24,6 +23,8 @@ import Link from "next/link";
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
 
   // دالة لتحديث الحقول عند الكتابة
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -58,11 +59,11 @@ import Link from "next/link";
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_URL}/register`,
         formData,
+        { withCredentials: true },
       );
       console.log("نجاح التسجيل:", response.data);
       alert("تم إنشاء الحساب بنجاح! يرجى تسجيل الدخول.");
-      localStorage.setItem("token", response.data.data);
-      localStorage.setItem("token", response.data.token);
+
       setTimeout(() => {
         router.push("/User/landing");
       }, 1200);
@@ -185,17 +186,29 @@ import Link from "next/link";
 
             {/* كلمة المرور */}
             <div className="mb-4">
-              <label className="block text-[#2D2A26] text-sm font-semibold mb-1.5">
+              <label
+                htmlFor="password"
+                className="block text-[#2D2A26] text-sm font-semibold mb-1.5"
+              >
                 كلمة المرور
               </label>
-              <input
-                type="password"
-                name="password"
-                placeholder="••••••••"
-                value={formData.password}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-[#E8DCC8] bg-[#FAF7F2] text-[#2D2A26] placeholder-[#A8A099] outline-none transition-all focus:border-[#D97757] focus:bg-white focus:ring-4 focus:ring-[#D97757]/10"
-              />
+              <div className="relative">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  autoComplete="new-password"
+                  placeholder="••••••••"
+                  value={formData.password}
+                  onChange={handleChange}
+                  className="w-full ps-4 pe-12 py-3 rounded-xl border border-[#E8DCC8] bg-[#FAF7F2] text-[#2D2A26] placeholder-[#A8A099] outline-none transition-all focus:border-[#D97757] focus:bg-white focus:ring-4 focus:ring-[#D97757]/10"
+                />
+                <PasswordToggle
+                  shown={showPassword}
+                  onToggle={() => setShowPassword((prev) => !prev)}
+                  controls="password"
+                />
+              </div>
               {errors.password && (
                 <p className="text-red-500 text-xs mt-1">{errors.password}</p>
               )}
@@ -203,17 +216,29 @@ import Link from "next/link";
 
             {/* تأكيد كلمة المرور */}
             <div className="mb-5">
-              <label className="block text-[#2D2A26] text-sm font-semibold mb-1.5">
+              <label
+                htmlFor="password_confirmation"
+                className="block text-[#2D2A26] text-sm font-semibold mb-1.5"
+              >
                 تأكيد كلمة المرور
               </label>
-              <input
-                type="password"
-                name="password_confirmation"
-                placeholder="••••••••"
-                value={formData.password_confirmation}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-[#E8DCC8] bg-[#FAF7F2] text-[#2D2A26] placeholder-[#A8A099] outline-none transition-all focus:border-[#D97757] focus:bg-white focus:ring-4 focus:ring-[#D97757]/10"
-              />
+              <div className="relative">
+                <input
+                  id="password_confirmation"
+                  type={showConfirm ? "text" : "password"}
+                  name="password_confirmation"
+                  autoComplete="new-password"
+                  placeholder="••••••••"
+                  value={formData.password_confirmation}
+                  onChange={handleChange}
+                  className="w-full ps-4 pe-12 py-3 rounded-xl border border-[#E8DCC8] bg-[#FAF7F2] text-[#2D2A26] placeholder-[#A8A099] outline-none transition-all focus:border-[#D97757] focus:bg-white focus:ring-4 focus:ring-[#D97757]/10"
+                />
+                <PasswordToggle
+                  shown={showConfirm}
+                  onToggle={() => setShowConfirm((prev) => !prev)}
+                  controls="password_confirmation"
+                />
+              </div>
               {errors.password_confirmation && (
                 <p className="text-red-500 text-xs mt-1">
                   {errors.password_confirmation}
@@ -266,6 +291,33 @@ import Link from "next/link";
     </div>
   );
 }
+// زر إظهار/إخفاء كلمة المرور — بينحط جوا div فيه relative مع الحقل
+function PasswordToggle({
+  shown,
+  onToggle,
+  controls,
+}: {
+  shown: boolean;
+  onToggle: () => void;
+  controls: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={shown ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
+      aria-pressed={shown}
+      aria-controls={controls}
+      className="absolute inset-y-0 end-0 flex items-center justify-center w-12 text-[#A8A099] hover:text-[#D97757] focus-visible:text-[#D97757] outline-none transition-colors"
+    >
+      <i
+        className={`fas ${shown ? "fa-eye-slash" : "fa-eye"}`}
+        aria-hidden="true"
+      ></i>
+    </button>
+  );
+}
+
 function GoogleIcon() {
   return (
     <Image
@@ -277,10 +329,10 @@ function GoogleIcon() {
     />
   );
 }
-export default function Register_Page () {
+export default function Register_Page() {
   return (
     <Suspense fallback={null}>
-      <RegisterPage />             
+      <RegisterPage />
     </Suspense>
   );
 }

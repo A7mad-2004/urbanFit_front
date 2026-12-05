@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import StatsCards from "../components/StatsCards";
 import RecentOrders from "../components/RecentOrders";
-import "./dashboard.css"; 
+import "./dashboard.css";
 
 export default function DashboardPage() {
   const [orders, setOrders] = useState([]);
@@ -18,17 +18,16 @@ export default function DashboardPage() {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const token = localStorage.getItem("token");
         const response = await axios.get(
-          `${process.env.NEXT_PUBLIC_API_URL}/dashboard`,
-          { headers: { Authorization: `Bearer ${token}` } },
+          `${process.env.NEXT_PUBLIC_API_URL}/admin/dashboard`,
+          { withCredentials: true },
         );
 
         setOrders(response.data.orders || []);
         setStats({
-          sales: response.data.sales || 0,
-          order_count: response.data.order_count || 0,
-          user_count: response.data.user_count || 0,
+          sales: response.data.sales ?? 0, // بعد ما تغيّر 'total' لـ 'sales' بالكنترولر
+          order_count: response.data.order_count ?? 0,
+          user_count: response.data.user_count ?? 0,
         });
       } catch (error) {
         console.error("خطأ في جلب بيانات لوحة التحكم:", error);

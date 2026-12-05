@@ -1,0 +1,212 @@
+/* نفس تصميم صفحة Blade (User/Profile/edit)
+   محصور جوا .uf-profile عشان ما يتعارض مع باقي الصفحات */
+
+.uf-profile {
+  background: #f7f8fc;
+  color: #1f2937;
+  min-height: 100vh;
+  direction: rtl;
+}
+
+.uf-profile * {
+  box-sizing: border-box;
+}
+
+.uf-profile .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.uf-profile .profile-page {
+  padding: 120px 0 60px;
+}
+
+.uf-profile .breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(31, 41, 55, 0.4);
+  font-size: 0.85rem;
+  margin-bottom: 25px;
+}
+
+.uf-profile .breadcrumb a {
+  color: rgba(31, 41, 55, 0.5);
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.uf-profile .breadcrumb a:hover {
+  color: #667eea;
+}
+
+.uf-profile .breadcrumb i {
+  font-size: 0.6rem;
+}
+
+.uf-profile .profile-header {
+  margin-bottom: 30px;
+}
+
+.uf-profile .profile-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1f2937;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.uf-profile .profile-header h1 i {
+  color: #667eea;
+}
+
+.uf-profile .profile-subtitle {
+  color: #6b7280;
+  font-size: 1rem;
+  margin-top: 5px;
+}
+
+.uf-profile .alert-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(67, 233, 123, 0.1);
+  border: 1px solid rgba(67, 233, 123, 0.25);
+  color: #1f9d5a;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.uf-profile .profile-loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6b7280;
+}
+
+.uf-profile .profile-loading i {
+  display: block;
+  font-size: 2rem;
+  color: #667eea;
+  margin-bottom: 12px;
+}
+
+.uf-profile .profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 25px;
+}
+
+.uf-profile .profile-card {
+  background: #fff;
+  border: 1px solid #e7e9f2;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.uf-profile .profile-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.uf-profile .profile-card h3 i {
+  color: #667eea;
+}
+
+.uf-profile .form-group {
+  margin-bottom: 18px;
+}
+
+.uf-profile .form-group label {
+  display: block;
+  color: #4b5563;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.uf-profile .form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #e7e9f2;
+  background: #f7f8fc;
+  color: #1f2937;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.uf-profile .form-group input:focus {
+  border-color: #667eea;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.uf-profile .field-error {
+  color: #f5576c;
+  font-size: 0.8rem;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.uf-profile .field-error.general {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(245, 87, 108, 0.08);
+  border: 1px solid rgba(245, 87, 108, 0.2);
+}
+
+.uf-profile .btn-save {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.uf-profile .btn-save:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.uf-profile .btn-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+  .uf-profile .profile-header h1 {
+    font-size: 1.7rem;
+  }
+
+  .uf-profile .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .uf-profile .profile-card {
+    padding: 22px;
+  }
+}

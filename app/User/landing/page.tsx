@@ -10,7 +10,7 @@ import Testimonials from "./components/Testimonials";
 import Footer from "./components/Footer";
 import "./landing.css";
 import axios from "axios";
-
+import { checkLogin } from "@/services/authService";
 
 export default function LandingPage() {
   const [data, setData] = useState<any>([]);
@@ -18,10 +18,7 @@ export default function LandingPage() {
   const [isloggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
-    const token = localStorage.getItem("token") || sessionStorage.getItem("token");
-    if (token) {
-      setIsLoggedIn(true);
-    }
+    checkLogin().then(setIsLoggedIn);
   }, []);
 
   useEffect(() => {
@@ -91,15 +88,15 @@ export default function LandingPage() {
   }, []);
 
   useEffect(() => {
-    const token = localStorage.getItem("token")|| sessionStorage.getItem("token");
     const fetchData = async () => {
       try {
         const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_API_URL}/landing`);
+          `${process.env.NEXT_PUBLIC_API_URL}/landing`,
+        );
         setData(response.data.data.products);
         console.log("البيانات اللي وصلت لمكون المنتجات:", response.data.data);
       } catch (error: any) {
-       console.error(error)
+        console.error(error);
       } finally {
         setLoading(false);
       }

@@ -1,0 +1,183 @@
+/* هيدر صفحات اليوزر (نفس .header.scrolled بالثيم الفاتح من صفحات Blade)
+   محصور جوا .uf-header عشان ما يتعارض مع .header تبع landing.css */
+
+.uf-header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  padding: 12px 0;
+  direction: rtl;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e7e9f2;
+  box-shadow: 0 2px 15px rgba(31, 41, 55, 0.04);
+}
+
+.uf-header * {
+  box-sizing: border-box;
+}
+
+.uf-header a {
+  text-decoration: none;
+}
+
+.uf-header .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.uf-header .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.uf-header .logo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+.uf-header .logo span {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.uf-header .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.uf-header .nav-links a {
+  color: #4b5563;
+  font-weight: 500;
+  transition: 0.3s;
+  position: relative;
+}
+
+.uf-header .nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #667eea;
+  transition: 0.3s;
+}
+
+.uf-header .nav-links a:hover,
+.uf-header .nav-links a.active-link {
+  color: #1f2937;
+}
+
+.uf-header .nav-links a:hover::after,
+.uf-header .nav-links a.active-link::after {
+  width: 100%;
+}
+
+.uf-header .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.uf-header .cart-icon {
+  position: relative;
+  font-size: 1.3rem;
+  color: #1f2937;
+  transition: 0.3s;
+}
+
+.uf-header .cart-icon:hover {
+  color: #667eea;
+}
+
+.uf-header .profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(31, 41, 55, 0.06);
+  color: #1f2937;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+
+.uf-header .profile-icon:hover {
+  background: #667eea;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.uf-header .btn-login {
+  padding: 8px 18px;
+  border: 1px solid #e7e9f2;
+  border-radius: 30px;
+  font-weight: 500;
+  color: #1f2937;
+  transition: 0.3s;
+}
+
+.uf-header .btn-login:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.uf-header .btn-signup {
+  padding: 10px 24px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.uf-header .btn-signup:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.uf-header .btn-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 1px solid rgba(245, 87, 108, 0.3);
+  border-radius: 30px;
+  background: rgba(245, 87, 108, 0.08);
+  color: #f5576c;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.uf-header .btn-logout:hover {
+  background: rgba(245, 87, 108, 0.15);
+  border-color: #f5576c;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .uf-header .nav-links {
+    display: none;
+  }
+
+  .uf-header .nav-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}

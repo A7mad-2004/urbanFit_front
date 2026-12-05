@@ -9,34 +9,18 @@ interface NavbarProps {
 }
 export default function Navbar({ isloggedIn }: NavbarProps) {
   const router = useRouter();
-  const [token, setToken] = useState<string | null>(null);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setToken(localStorage.getItem("token") || sessionStorage.getItem("token"));
-  }, []);
-
+  
   const handleLogout = async () => {
     try {
       await axios.post(
         `${process.env.NEXT_PUBLIC_API_URL}/logout`,
         {},
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
+        { withCredentials: true }, // الكوكي بيروح لحاله، والسيرفر بيحذفه
       );
-
-      localStorage.removeItem("token");
-      localStorage.removeItem("role");
-      sessionStorage.removeItem("token");
-      sessionStorage.removeItem("role");
-      setTimeout(() => {
-        router.push("/login");
-      }, 1500);
     } catch (error) {
       console.error("حدث خطأ أثناء تسجيل الخروج من السيرفر:", error);
+    } finally {
+      router.refresh();
     }
   };
 
@@ -58,18 +42,23 @@ export default function Navbar({ isloggedIn }: NavbarProps) {
               <Link href="#products">المنتجات</Link>
             </li>
             <li>
-              <Link href="/shop">المتجر</Link>
+              <Link href="/User/shop">المتجر</Link>
             </li>
             <li>
               <Link href="#testimonials">آراء العملاء</Link>
             </li>
           </ul>
           <div className="nav-actions">
-            <Link href="/cart" className="cart-icon">
+            <Link href="/User/cart" className="cart-icon">
               <i className="fas fa-shopping-cart"></i>
             </Link>
+            {isloggedIn && (
+              <Link href="/User/orders" className="cart-icon" title="طلباتي">
+                <i className="fas fa-box"></i>
+              </Link>
+            )}
             {isloggedIn ? (
-              <Link href="/profile" className="btn-login">
+              <Link href="/User/profile" className="btn-login">
                 <i className="fas fa-user"></i> الملف الشخصي
               </Link>
             ) : (

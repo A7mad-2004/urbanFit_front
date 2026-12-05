@@ -19,7 +19,7 @@ export default function Hero() {
           </p>
 
           <div className="hero-buttons">
-            <Link href="/shop" className="btn-primary">
+            <Link href="/User/shop" className="btn-primary">
               <i className="fas fa-shopping-bag"></i> تسوق الآن
             </Link>
             <Link href="#features" className="btn-outline">

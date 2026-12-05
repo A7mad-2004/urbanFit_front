@@ -11,12 +11,12 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // 1. استقبال متغيرات الرابط (لجوجل والأخطاء)
-  const errorapi = searchParams.get("error");
-  const googleToken = searchParams.get("token");
+  // الباك إند بعد جوجل بيرجعنا على /login?role=... (والكوكي محطوطة)
+  // أو /login?error=... إذا صار خطأ
   const googleRole = searchParams.get("role");
+  const errorapi = searchParams.get("error");
 
-  const [typePassword, setTypePassword] = useState("password");
+  const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
@@ -24,30 +24,11 @@ function LoginForm() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const switch_password = () => {
-    if (typePassword == "password") {
-      setTypePassword("text");
-    } else {
-      setTypePassword("password");
-    }
-  };
   useEffect(() => {
-    // إذا كان الرابط فيه توكن (يعني المستخدم راجع من جوجل)
-    if (googleToken) {
-      // احفظ التوكن في المتصفح
-      localStorage.setItem("token", googleToken);
-      localStorage.setItem("role", googleRole || "user");
-
-      // وجهه للداشبورد بعد ثانية
-      setTimeout(() => {
-        if (googleRole === "admin") {
-          router.push("/Admin/dashboard");
-        } else {
-          router.push("/User/landing");
-        }
-      }, 1000);
-    }
-  }, [googleToken, googleRole, router]);
+    // إذا الرابط فيه role → المستخدم راجع من جوجل والكوكي محطوطة
+    if (!googleRole) return;
+    router.push(googleRole === "admin" ? "/Admin/dashboard" : "/User/landing");
+  }, [googleRole, router]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -69,17 +50,10 @@ function LoginForm() {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_URL}/login`,
         { email, password },
+        { withCredentials: true },
       );
       console.log("نجاح:", response.data);
       setSuccess("تم تسجيل الدخول بنجاح!");
-      if (remember) {
-        localStorage.setItem("token", response.data.token);
-        localStorage.setItem("role", response.data.data);
-      } else {
-        sessionStorage.setItem("token", response.data.token);
-        sessionStorage.setItem("role", response.data.data);
-      }
-
       setTimeout(() => {
         if (response.data.data === "admin") {
           router.push("/Admin/dashboard");
@@ -88,8 +62,20 @@ function LoginForm() {
         }
       }, 1200);
     } catch (error: any) {
+      if (error.response?.status === 429) {
+        const seconds = Number(error.response.headers["retry-after"]);
+        setErrors({
+          timer: `خلصت محاولاتك، حاول بعد ${Math.ceil(seconds / 3600)} ساعة تقريباً`,
+        });
+      }
       // 3. التعامل مع الخطأ
-      if (error.response) {
+      if (error.response?.status === 429) {
+        // خلصت الـ 5 محاولات (throttle بالباك إند)
+        const wait = error.response.headers["retry-after"] || 60;
+        setErrors({
+          general: `محاولات كثيرة، حاول مرة أخرى بعد ${wait} ثانية`,
+        });
+      } else if (error.response) {
         // السيرفر رد بخطأ (مثلاً 401 أو 422)
         setErrors({
           general:
@@ -181,21 +167,42 @@ function LoginForm() {
 
             {/* كلمة المرور */}
             <div className="mb-4">
-              <label className="block text-[#2D2A26] text-sm font-semibold mb-1.5">
+              <label
+                htmlFor="password"
+                className="block text-[#2D2A26] text-sm font-semibold mb-1.5"
+              >
                 كلمة المرور
               </label>
-              <input
-                type={typePassword}
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => {
-                  setPassword(e.target.value);
-                  setErrors({ ...errors, password: "", general: "" });
-                }}
-                className="w-full px-4 py-3 rounded-xl border border-[#E8DCC8] bg-[#FAF7F2] text-[#2D2A26] placeholder-[#A8A099] text-base outline-none transition-all focus:border-[#D97757] focus:bg-white focus:ring-4 focus:ring-[#D97757]/10"
-              />
-
-              <span onClick={switch_password}> switch </span>
+              <div className="relative">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setErrors({ ...errors, password: "", general: "" });
+                  }}
+                  className="w-full ps-4 pe-12 py-3 rounded-xl border border-[#E8DCC8] bg-[#FAF7F2] text-[#2D2A26] placeholder-[#A8A099] text-base outline-none transition-all focus:border-[#D97757] focus:bg-white focus:ring-4 focus:ring-[#D97757]/10"
+                />
+                {/* زر إظهار/إخفاء كلمة المرور — جوا الحقل */}
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={
+                    showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"
+                  }
+                  aria-pressed={showPassword}
+                  aria-controls="password"
+                  className="absolute inset-y-0 end-0 flex items-center justify-center w-12 text-[#A8A099] hover:text-[#D97757] focus-visible:text-[#D97757] outline-none transition-colors"
+                >
+                  <i
+                    className={`fas ${showPassword ? "fa-eye-slash" : "fa-eye"}`}
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </div>
               {errors.password && (
                 <p className="text-red-500 text-xs mt-1">{errors.password}</p>
               )}

@@ -23,26 +23,14 @@ export default function Products({ products }: ProductsProps) {
   const handleAddToCart = async (productId: number) => {
     setLoadingId(productId);
     try {
-      const token =
-        localStorage.getItem("token") || sessionStorage.getItem("token");
-
-      if (!token) {
-        // إذا لم يكن مسجلاً، وجهه لصفحة الدخول
-        router.push("/login");
-        return;
-      }
-
       // إرسال طلب POST (لحل مشكلة Method Not Allowed)
       await axios.post(
         `${process.env.NEXT_PUBLIC_API_URL}/cart/${productId}/add`,
-        {}, // Body فارغ
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        },
+        {},
+        { withCredentials: true },
       );
-
       alert("تمت إضافة المنتج إلى السلة بنجاح!");
-    } catch (error:any) {
+    } catch (error: any) {
       console.error("خطأ في الإضافة:", error);
       alert(error.response?.data?.message || "حدث خطأ أثناء الإضافة للسلة");
     } finally {
@@ -78,14 +66,14 @@ export default function Products({ products }: ProductsProps) {
                 <div className="product-price">{product.price} شيكل</div>
                 <div className="product-size">المقاس: {product.size}</div>
                 <br />
-                <Link className="btn-cart" href={`/product/${product.id}`}>
+                <Link className="btn-cart" href={`/User/product/${product.id}`}>
                   تفاصيل
                 </Link>
                 <button
                   onClick={() => handleAddToCart(product.id)}
                   className="btn-cart"
                   style={{
-                    backgroundColor: "#D97757", 
+                    backgroundColor: "#D97757",
                     color: "#fff",
                     cursor: "pointer",
                     border: "none",
@@ -102,7 +90,7 @@ export default function Products({ products }: ProductsProps) {
         </div>
 
         <div className="products-cta">
-          <Link href="/shop" className="btn-primary">
+          <Link href="/User/shop" className="btn-primary">
             <i className="fas fa-store"></i> عرض جميع المنتجات
           </Link>
         </div>
