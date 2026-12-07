@@ -5,8 +5,8 @@
 
 /* ===== BASE ===== */
 .uf-shop {
-  background: #f7f8fc;
-  color: #1f2937;
+  background: #F5EFE6;
+  color: #2D2A26;
   min-height: 100vh;
   direction: rtl;
   overflow-x: hidden;
@@ -31,7 +31,7 @@
   display: inline-block;
   padding: 14px 36px;
   border-radius: 50px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   color: #fff;
   font-weight: 600;
   font-family: inherit;
@@ -42,11 +42,11 @@
 
 .uf-shop .btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 15px 35px rgba(217,119,87,0.4);
 }
 
 .uf-shop .text-gradient {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -63,18 +63,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.85rem;
   margin-bottom: 20px;
 }
 
 .uf-shop .breadcrumb a {
-  color: #6b7280;
+  color: #6B655C;
   transition: 0.3s;
 }
 
 .uf-shop .breadcrumb a:hover {
-  color: #667eea;
+  color: #D97757;
 }
 
 .uf-shop .breadcrumb i {
@@ -88,7 +88,7 @@
 }
 
 .uf-shop .shop-subtitle {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 1.05rem;
 }
 
@@ -109,9 +109,9 @@
   gap: 8px;
   padding: 10px 22px;
   border-radius: 30px;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   background: #fff;
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.9rem;
   font-weight: 500;
   font-family: inherit;
@@ -120,12 +120,12 @@
 }
 
 .uf-shop .shop-tab:hover {
-  border-color: #667eea;
-  color: #667eea;
+  border-color: #D97757;
+  color: #D97757;
 }
 
 .uf-shop .shop-tab.active {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   border-color: transparent;
   color: #fff;
 }
@@ -141,8 +141,8 @@
   align-items: center;
   gap: 15px;
   background: #fff;
-  border: 1px solid #e7e9f2;
-  box-shadow: 0 4px 15px rgba(31, 41, 55, 0.03);
+  border: 1px solid #E8DCC8;
+  box-shadow: 0 4px 15px rgba(45,42,38,0.03);
   border-radius: 20px;
   padding: 20px;
 }
@@ -157,15 +157,15 @@
   top: 50%;
   right: 18px;
   transform: translateY(-50%);
-  color: #9ca3af;
+  color: #A8A099;
 }
 
 .uf-shop .filter-search input,
 .uf-shop .filter-select {
   border-radius: 14px;
-  border: 1px solid #e7e9f2;
-  background: #f7f8fc;
-  color: #1f2937;
+  border: 1px solid #E8DCC8;
+  background: #F5EFE6;
+  color: #2D2A26;
   font-family: inherit;
   outline: none;
   transition: 0.3s;
@@ -178,7 +178,7 @@
 }
 
 .uf-shop .filter-search input::placeholder {
-  color: #9ca3af;
+  color: #A8A099;
 }
 
 .uf-shop .filter-select {
@@ -189,14 +189,14 @@
 
 .uf-shop .filter-search input:focus,
 .uf-shop .filter-select:focus {
-  border-color: #667eea;
+  border-color: #D97757;
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+  box-shadow: 0 0 0 4px rgba(217,119,87,0.12);
 }
 
 .uf-shop .filter-select option {
   background: #fff;
-  color: #1f2937;
+  color: #2D2A26;
 }
 
 .uf-shop .filter-submit {
@@ -213,7 +213,7 @@
   gap: 6px;
   background: none;
   border: none;
-  color: #9ca3af;
+  color: #A8A099;
   font-size: 0.9rem;
   font-family: inherit;
   cursor: pointer;
@@ -230,7 +230,7 @@
 }
 
 .uf-shop .shop-results-count {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.9rem;
   margin-bottom: 20px;
 }
@@ -261,8 +261,8 @@
 
 .uf-shop .product-card {
   background: #fff;
-  border: 1px solid #e7e9f2;
-  box-shadow: 0 4px 15px rgba(31, 41, 55, 0.03);
+  border: 1px solid #E8DCC8;
+  box-shadow: 0 4px 15px rgba(45,42,38,0.03);
   border-radius: 20px;
   overflow: hidden;
   transition: 0.4s;
@@ -271,17 +271,17 @@
 
 .uf-shop .product-card:hover {
   transform: translateY(-8px);
-  border-color: rgba(102, 126, 234, 0.3);
-  box-shadow: 0 15px 35px rgba(31, 41, 55, 0.08);
+  border-color: rgba(217,119,87,0.3);
+  box-shadow: 0 15px 35px rgba(45,42,38,0.08);
 }
 
 .uf-shop .product-image {
   height: 260px;
   padding: 15px;
   text-align: center;
-  background: #f7f8fc;
+  background: #F5EFE6;
   font-size: 4rem;
-  color: #d1d5db;
+  color: #E8DCC8;
   position: relative;
   display: flex;
   align-items: center;
@@ -302,7 +302,7 @@
   top: 12px;
   left: 12px;
   z-index: 1;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   color: #fff;
   padding: 4px 14px;
   border-radius: 20px;
@@ -311,7 +311,7 @@
 }
 
 .uf-shop .product-badge.sale {
-  background: linear-gradient(135deg, #f093fb, #f5576c);
+  background: linear-gradient(135deg, #D97757, #f5576c);
 }
 
 .uf-shop .product-info {
@@ -319,7 +319,7 @@
 }
 
 .uf-shop .product-category {
-  color: #667eea;
+  color: #D97757;
   font-size: 0.75rem;
   font-weight: 600;
   margin-bottom: 6px;
@@ -328,18 +328,18 @@
 .uf-shop .product-info h4 {
   font-size: 1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: #2D2A26;
   margin-bottom: 6px;
 }
 
 .uf-shop .product-price {
   font-weight: 700;
-  color: #667eea;
+  color: #D97757;
   font-size: 1.2rem;
 }
 
 .uf-shop .product-size {
-  color: #9ca3af;
+  color: #A8A099;
   font-size: 0.8rem;
   margin-top: 4px;
 }
@@ -351,15 +351,15 @@
   padding: 12px;
   border-radius: 12px;
   border: none;
-  background: rgba(102, 126, 234, 0.1);
-  color: #4c51bf;
+  background: rgba(217,119,87,0.1);
+  color: #B85C3F;
   font-weight: 600;
   transition: 0.3s;
   cursor: pointer;
 }
 
 .uf-shop .btn-cart:hover {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   color: #fff;
   transform: scale(1.02);
 }
@@ -368,13 +368,13 @@
 .uf-shop .shop-loading {
   text-align: center;
   padding: 80px 20px;
-  color: #6b7280;
+  color: #6B655C;
 }
 
 .uf-shop .shop-loading i {
   display: block;
   font-size: 2rem;
-  color: #667eea;
+  color: #D97757;
   margin-bottom: 12px;
 }
 
@@ -382,25 +382,25 @@
   text-align: center;
   padding: 80px 20px;
   background: #fff;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   border-radius: 20px;
 }
 
 .uf-shop .shop-empty > i {
   display: block;
   font-size: 3rem;
-  color: #d1d5db;
+  color: #E8DCC8;
   margin-bottom: 20px;
 }
 
 .uf-shop .shop-empty h3 {
   font-size: 1.3rem;
-  color: #1f2937;
+  color: #2D2A26;
   margin-bottom: 8px;
 }
 
 .uf-shop .shop-empty p {
-  color: #6b7280;
+  color: #6B655C;
   margin-bottom: 25px;
 }
 
@@ -422,8 +422,8 @@
   padding: 0 14px;
   border-radius: 10px;
   background: #fff;
-  border: 1px solid #e7e9f2;
-  color: #6b7280;
+  border: 1px solid #E8DCC8;
+  color: #6B655C;
   font-size: 0.85rem;
   font-family: inherit;
   cursor: pointer;
@@ -431,13 +431,13 @@
 }
 
 .uf-shop .pagination-wrapper button:hover:not(:disabled) {
-  background: #f7f8fc;
-  border-color: #667eea;
-  color: #667eea;
+  background: #F5EFE6;
+  border-color: #D97757;
+  color: #D97757;
 }
 
 .uf-shop .pagination-wrapper button.active {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   color: #fff;
   border-color: transparent;
 }
@@ -450,9 +450,9 @@
 /* ===== FOOTER ===== */
 .uf-shop .footer {
   padding: 40px 0;
-  border-top: 1px solid #e7e9f2;
+  border-top: 1px solid #E8DCC8;
   text-align: center;
-  color: #9ca3af;
+  color: #A8A099;
   font-size: 0.9rem;
 }
 
@@ -465,12 +465,12 @@
 
 .uf-shop .footer-socials a {
   font-size: 1.4rem;
-  color: #d1d5db;
+  color: #E8DCC8;
   transition: 0.3s;
 }
 
 .uf-shop .footer-socials a:hover {
-  color: #667eea;
+  color: #D97757;
 }
 
 /* ===== RESPONSIVE ===== */

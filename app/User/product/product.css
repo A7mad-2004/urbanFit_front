@@ -2,8 +2,8 @@
    محصور جوا .uf-product عشان ما يتعارض مع باقي الصفحات */
 
 .uf-product {
-  background: #f7f8fc;
-  color: #1f2937;
+  background: #F5EFE6;
+  color: #2D2A26;
   min-height: 100vh;
   direction: rtl;
 }
@@ -31,18 +31,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.85rem;
   margin-bottom: 30px;
 }
 
 .uf-product .breadcrumb a {
-  color: #6b7280;
+  color: #6B655C;
   transition: 0.3s;
 }
 
 .uf-product .breadcrumb a:hover {
-  color: #667eea;
+  color: #D97757;
 }
 
 .uf-product .breadcrumb i {
@@ -55,10 +55,10 @@
   gap: 50px;
   margin-bottom: 60px;
   background: #fff;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   border-radius: 24px;
   padding: 30px;
-  box-shadow: 0 18px 45px rgba(31, 41, 55, 0.08);
+  box-shadow: 0 18px 45px rgba(45,42,38,0.08);
 }
 
 /* ===== GALLERY ===== */
@@ -71,8 +71,8 @@
   height: 500px;
   object-fit: cover;
   border-radius: 20px;
-  border: 1px solid #e7e9f2;
-  background: #f7f8fc;
+  border: 1px solid #E8DCC8;
+  background: #F5EFE6;
   display: block;
 }
 
@@ -82,11 +82,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f7f8fc;
+  background: #F5EFE6;
   border-radius: 20px;
   font-size: 4rem;
-  color: #d1d5db;
-  border: 1px solid #e7e9f2;
+  color: #E8DCC8;
+  border: 1px solid #E8DCC8;
 }
 
 /* ===== PRODUCT INFO ===== */
@@ -94,8 +94,8 @@
   display: inline-block;
   padding: 6px 18px;
   border-radius: 30px;
-  background: rgba(102, 126, 234, 0.15);
-  color: #667eea;
+  background: rgba(217,119,87,0.15);
+  color: #D97757;
   font-size: 0.85rem;
   margin-bottom: 15px;
 }
@@ -104,7 +104,7 @@
   font-size: 2.2rem;
   font-weight: 800;
   margin-bottom: 15px;
-  color: #1f2937;
+  color: #2D2A26;
 }
 
 .uf-product .product-price-detail {
@@ -117,13 +117,13 @@
 .uf-product .product-price-detail .new {
   font-size: 2rem;
   font-weight: 700;
-  color: #667eea;
+  color: #D97757;
 }
 
 .uf-product .product-stock {
   padding: 15px 20px;
-  background: #f7f8fc;
-  border: 1px solid #e7e9f2;
+  background: #F5EFE6;
+  border: 1px solid #E8DCC8;
   border-radius: 12px;
   margin-bottom: 25px;
   display: flex;
@@ -133,7 +133,7 @@
 }
 
 .uf-product .in-stock {
-  color: #43e97b;
+  color: #1a7f37;
   font-weight: 600;
 }
 
@@ -148,7 +148,7 @@
 }
 
 .uf-product .stock-count {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.9rem;
 }
 
@@ -159,11 +159,11 @@
 .uf-product .product-description h3 {
   font-size: 1rem;
   margin-bottom: 10px;
-  color: #374151;
+  color: #2D2A26;
 }
 
 .uf-product .product-description p {
-  color: #6b7280;
+  color: #6B655C;
   line-height: 1.8;
 }
 
@@ -190,8 +190,8 @@
 }
 
 .uf-product .alert-box.success {
-  background: rgba(67, 233, 123, 0.12);
-  border: 1px solid rgba(67, 233, 123, 0.3);
+  background: rgba(26,127,55,0.12);
+  border: 1px solid rgba(26,127,55,0.3);
   color: #15803d;
 }
 
@@ -222,18 +222,18 @@
   display: block;
   font-weight: 700;
   margin-bottom: 8px;
-  color: #1f2937;
+  color: #2D2A26;
 }
 
 .uf-product .size-select {
   width: 100%;
   height: 48px;
   border-radius: 12px;
-  border: 1.5px solid #e7e9f2;
+  border: 1.5px solid #E8DCC8;
   padding: 0 16px;
   font-size: 0.95rem;
   font-family: inherit;
-  color: #1f2937;
+  color: #2D2A26;
   background: #fff;
   outline: none;
   cursor: pointer;
@@ -241,14 +241,14 @@
 }
 
 .uf-product .size-select:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.08);
+  border-color: #D97757;
+  box-shadow: 0 0 0 4px rgba(217,119,87,0.08);
 }
 
 .uf-product .quantity-selector {
   display: flex;
   align-items: center;
-  border: 1.5px solid #e7e9f2;
+  border: 1.5px solid #E8DCC8;
   border-radius: 12px;
   overflow: hidden;
   background: #fff;
@@ -257,16 +257,16 @@
 .uf-product .quantity-selector button {
   width: 45px;
   height: 45px;
-  background: #f7f8fc;
+  background: #F5EFE6;
   border: none;
-  color: #374151;
+  color: #2D2A26;
   font-size: 1.2rem;
   cursor: pointer;
   transition: 0.3s;
 }
 
 .uf-product .quantity-selector button:hover {
-  background: #667eea;
+  background: #D97757;
   color: #fff;
 }
 
@@ -277,7 +277,7 @@
   text-align: center;
   background: transparent;
   border: none;
-  color: #1f2937;
+  color: #2D2A26;
   font-size: 1rem;
   font-family: inherit;
   outline: none;
@@ -306,7 +306,7 @@
   padding: 14px 30px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   color: #fff;
   font-weight: 600;
   font-size: 1rem;
@@ -317,7 +317,7 @@
 
 .uf-product .btn-add-cart:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 10px 30px rgba(217,119,87,0.3);
   color: #fff;
 }
 
@@ -338,28 +338,28 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   background: #fff;
-  color: #6b7280;
+  color: #6B655C;
   font-size: 1.15rem;
   transition: 0.3s;
 }
 
 .uf-product .btn-view-cart:hover {
-  border-color: #667eea;
-  color: #667eea;
-  background: rgba(102, 126, 234, 0.08);
+  border-color: #D97757;
+  color: #D97757;
+  background: rgba(217,119,87,0.08);
   transform: translateY(-2px);
 }
 
 .uf-product .product-meta {
   margin-top: 25px;
   padding-top: 25px;
-  border-top: 1px solid #e7e9f2;
+  border-top: 1px solid #E8DCC8;
 }
 
 .uf-product .product-meta p {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.85rem;
   margin-bottom: 8px;
 }
@@ -375,25 +375,25 @@
   text-align: center;
   padding: 80px 20px;
   background: #fff;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   border-radius: 24px;
-  color: #6b7280;
+  color: #6B655C;
 }
 
 .uf-product .product-loading i,
 .uf-product .product-not-found > i {
   display: block;
   font-size: 2.5rem;
-  color: #667eea;
+  color: #D97757;
   margin-bottom: 15px;
 }
 
 .uf-product .product-not-found > i {
-  color: #d1d5db;
+  color: #E8DCC8;
 }
 
 .uf-product .product-not-found h3 {
-  color: #1f2937;
+  color: #2D2A26;
   font-size: 1.3rem;
   margin-bottom: 8px;
 }

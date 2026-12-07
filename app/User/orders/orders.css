@@ -3,8 +3,8 @@
 
 .uf-orders {
   /* الخط Inter بينضاف من الصفحة عن طريق next/font */
-  background: #f7f8fc;
-  color: #1f2937;
+  background: #F5EFE6;
+  color: #2D2A26;
   min-height: 100vh;
   direction: rtl;
 }
@@ -22,7 +22,7 @@
 /* ===== HEADER ===== */
 .uf-orders .page-header {
   background: #fff;
-  border-bottom: 1px solid #e7e9f2;
+  border-bottom: 1px solid #E8DCC8;
   padding: 20px 0;
   margin-bottom: 40px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
@@ -39,11 +39,11 @@
 .uf-orders .page-header h1 {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #1f2937;
+  color: #2D2A26;
 }
 
 .uf-orders .page-header h1 i {
-  color: #667eea;
+  color: #D97757;
   margin-left: 10px;
 }
 
@@ -51,27 +51,27 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.85rem;
 }
 
 .uf-orders .breadcrumb-custom a {
-  color: #6b7280;
+  color: #6B655C;
   text-decoration: none;
   transition: 0.3s;
 }
 
 .uf-orders .breadcrumb-custom a:hover {
-  color: #667eea;
+  color: #D97757;
 }
 
 .uf-orders .breadcrumb-custom i {
   font-size: 0.5rem;
-  color: #d1d5db;
+  color: #E8DCC8;
 }
 
 .uf-orders .breadcrumb-custom span {
-  color: #1f2937;
+  color: #2D2A26;
   font-weight: 500;
 }
 
@@ -106,8 +106,8 @@
 }
 
 .uf-orders .alert-box.success {
-  background: rgba(67, 233, 123, 0.12);
-  border: 1px solid rgba(67, 233, 123, 0.3);
+  background: rgba(26,127,55,0.12);
+  border: 1px solid rgba(26,127,55,0.3);
   color: #15803d;
 }
 
@@ -126,13 +126,13 @@
 .uf-orders .loading-box {
   text-align: center;
   padding: 80px 20px;
-  color: #6b7280;
+  color: #6B655C;
 }
 
 .uf-orders .loading-box i {
   display: block;
   font-size: 2rem;
-  color: #667eea;
+  color: #D97757;
   margin-bottom: 12px;
 }
 
@@ -157,7 +157,7 @@
 
 .uf-orders .order-card {
   background: #fff;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   border-radius: 20px;
   padding: 25px 30px;
   transition: all 0.3s ease;
@@ -168,7 +168,7 @@
 .uf-orders .order-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
-  border-color: #d1d5db;
+  border-color: #E8DCC8;
 }
 
 .uf-orders .order-header {
@@ -176,7 +176,7 @@
   justify-content: space-between;
   align-items: center;
   padding-bottom: 15px;
-  border-bottom: 1px solid #f0f1f6;
+  border-bottom: 1px solid #FAF7F2;
   flex-wrap: wrap;
   gap: 10px;
 }
@@ -191,11 +191,11 @@
 .uf-orders .order-number {
   font-weight: 700;
   font-size: 1.1rem;
-  color: #1f2937;
+  color: #2D2A26;
 }
 
 .uf-orders .order-date {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.85rem;
 }
 
@@ -221,13 +221,13 @@
 }
 
 .uf-orders .status-shipped {
-  background: rgba(102, 126, 234, 0.12);
-  color: #667eea;
+  background: rgba(217,119,87,0.12);
+  color: #D97757;
 }
 
 .uf-orders .status-delivered {
-  background: rgba(67, 233, 123, 0.12);
-  color: #43e97b;
+  background: rgba(26,127,55,0.12);
+  color: #1a7f37;
 }
 
 .uf-orders .status-cancelled {
@@ -256,8 +256,8 @@
   height: 50px;
   border-radius: 12px;
   overflow: hidden;
-  background: #f7f8fc;
-  border: 1px solid #e7e9f2;
+  background: #F5EFE6;
+  border: 1px solid #E8DCC8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,14 +271,14 @@
 
 .uf-orders .order-item-preview i {
   font-size: 1.2rem;
-  color: #d1d5db;
+  color: #E8DCC8;
 }
 
 .uf-orders .order-item-more {
   width: 50px;
   height: 50px;
   border-radius: 12px;
-  background: #667eea;
+  background: #D97757;
   color: #fff;
   display: flex;
   align-items: center;
@@ -300,17 +300,17 @@
 .uf-orders .order-total span {
   display: block;
   font-size: 0.75rem;
-  color: #6b7280;
+  color: #6B655C;
 }
 
 .uf-orders .order-total strong {
   font-size: 1.2rem;
-  color: #667eea;
+  color: #D97757;
   font-weight: 700;
 }
 
 .uf-orders .order-items-count {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.85rem;
 }
 
@@ -324,24 +324,24 @@
   justify-content: flex-end;
   gap: 15px;
   padding-top: 15px;
-  border-top: 1px solid #f0f1f6;
+  border-top: 1px solid #FAF7F2;
   flex-wrap: wrap;
 }
 
 .uf-orders .btn-view {
   padding: 10px 24px;
   border-radius: 12px;
-  background: rgba(102, 126, 234, 0.08);
-  color: #667eea;
+  background: rgba(217,119,87,0.08);
+  color: #D97757;
   font-weight: 600;
   font-size: 0.85rem;
   transition: 0.3s;
   text-decoration: none;
-  border: 1px solid rgba(102, 126, 234, 0.15);
+  border: 1px solid rgba(217,119,87,0.15);
 }
 
 .uf-orders .btn-view:hover {
-  background: rgba(102, 126, 234, 0.15);
+  background: rgba(217,119,87,0.15);
   transform: translateY(-2px);
 }
 
@@ -375,24 +375,24 @@
   padding: 80px 20px;
   background: #fff;
   border-radius: 20px;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
 }
 
 .uf-orders .empty-icon {
   font-size: 5rem;
-  color: #d1d5db;
+  color: #E8DCC8;
   margin-bottom: 20px;
 }
 
 .uf-orders .empty-orders h2 {
   font-size: 1.8rem;
   font-weight: 700;
-  color: #1f2937;
+  color: #2D2A26;
   margin-bottom: 10px;
 }
 
 .uf-orders .empty-orders p {
-  color: #6b7280;
+  color: #6B655C;
   margin-bottom: 25px;
 }
 
@@ -400,7 +400,7 @@
   display: inline-block;
   padding: 14px 36px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
@@ -411,7 +411,7 @@
 
 .uf-orders .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 10px 30px rgba(217,119,87,0.3);
 }
 
 /* ===== ORDERS FILTER ===== */
@@ -425,9 +425,9 @@
 .uf-orders .filter-tab {
   padding: 10px 22px;
   border-radius: 30px;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   background: #fff;
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -435,12 +435,12 @@
 }
 
 .uf-orders .filter-tab:hover {
-  border-color: #667eea;
-  color: #667eea;
+  border-color: #D97757;
+  color: #D97757;
 }
 
 .uf-orders .filter-tab.active {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   border-color: transparent;
   color: #fff;
 }
@@ -465,19 +465,19 @@
   padding: 10px 18px;
   border-radius: 12px;
   background: #fff;
-  border: 1px solid #e7e9f2;
-  color: #6b7280;
+  border: 1px solid #E8DCC8;
+  color: #6B655C;
   transition: 0.3s;
   cursor: pointer;
 }
 
 .uf-orders .pagination button:hover:not(:disabled) {
-  background: #f7f8fc;
-  border-color: #667eea;
+  background: #F5EFE6;
+  border-color: #D97757;
 }
 
 .uf-orders .pagination li.active button {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   color: #fff;
   border-color: transparent;
 }
@@ -485,7 +485,7 @@
 /* ===== ORDER DETAIL ===== */
 .uf-orders .order-detail-card {
   background: #fff;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   border-radius: 24px;
   padding: 35px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
@@ -496,7 +496,7 @@
   justify-content: space-between;
   align-items: center;
   padding-bottom: 20px;
-  border-bottom: 1px solid #f0f1f6;
+  border-bottom: 1px solid #FAF7F2;
   flex-wrap: wrap;
   gap: 15px;
 }
@@ -504,11 +504,11 @@
 .uf-orders .order-detail-header h2 {
   font-size: 1.6rem;
   font-weight: 800;
-  color: #1f2937;
+  color: #2D2A26;
 }
 
 .uf-orders .order-detail-header .order-number {
-  color: #667eea;
+  color: #D97757;
   font-size: inherit;
   font-weight: inherit;
 }
@@ -519,7 +519,7 @@
 }
 
 .uf-orders .order-date-detail {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.9rem;
   margin-top: 4px;
 }
@@ -534,7 +534,7 @@
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
   padding: 20px 0;
-  border-bottom: 1px solid #f0f1f6;
+  border-bottom: 1px solid #FAF7F2;
 }
 
 .uf-orders .info-item {
@@ -545,31 +545,31 @@
 
 .uf-orders .info-label {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: #6B655C;
   font-weight: 500;
 }
 
 .uf-orders .info-value {
   font-weight: 600;
-  color: #1f2937;
+  color: #2D2A26;
   word-break: break-word;
 }
 
 /* ===== ORDER ITEMS ===== */
 .uf-orders .order-items-section {
   padding: 25px 0;
-  border-bottom: 1px solid #f0f1f6;
+  border-bottom: 1px solid #FAF7F2;
 }
 
 .uf-orders .order-items-section h3 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #1f2937;
+  color: #2D2A26;
   margin-bottom: 20px;
 }
 
 .uf-orders .order-items-section h3 i {
-  color: #667eea;
+  color: #D97757;
   margin-left: 8px;
 }
 
@@ -584,14 +584,14 @@
   align-items: center;
   gap: 20px;
   padding: 15px 20px;
-  background: #f7f8fc;
+  background: #F5EFE6;
   border-radius: 16px;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   transition: 0.3s;
 }
 
 .uf-orders .order-item-row:hover {
-  border-color: rgba(102, 126, 234, 0.2);
+  border-color: rgba(217,119,87,0.2);
 }
 
 .uf-orders .order-item-image {
@@ -601,7 +601,7 @@
   overflow: hidden;
   flex-shrink: 0;
   background: #fff;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -615,7 +615,7 @@
 
 .uf-orders .order-item-image i {
   font-size: 1.8rem;
-  color: #d1d5db;
+  color: #E8DCC8;
 }
 
 .uf-orders .order-item-details {
@@ -624,12 +624,12 @@
 
 .uf-orders .order-item-details .item-name {
   font-weight: 600;
-  color: #1f2937;
+  color: #2D2A26;
   font-size: 1rem;
 }
 
 .uf-orders .order-item-details .item-meta {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.85rem;
   margin-top: 2px;
 }
@@ -647,13 +647,13 @@
 }
 
 .uf-orders .order-item-price .item-quantity {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.85rem;
 }
 
 .uf-orders .order-item-price .item-total {
   font-weight: 700;
-  color: #667eea;
+  color: #D97757;
   font-size: 1.1rem;
 }
 
@@ -668,12 +668,12 @@
   display: flex;
   justify-content: space-between;
   padding: 6px 0;
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.95rem;
 }
 
 .uf-orders .summary-item.discount {
-  color: #43e97b;
+  color: #1a7f37;
 }
 
 .uf-orders .discount-badge {
@@ -684,14 +684,14 @@
 .uf-orders .summary-item.total {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #1f2937;
-  border-top: 2px solid #e7e9f2;
+  color: #2D2A26;
+  border-top: 2px solid #E8DCC8;
   padding-top: 12px;
   margin-top: 8px;
 }
 
 .uf-orders .summary-item.total span:last-child {
-  color: #667eea;
+  color: #D97757;
 }
 
 /* ===== ORDER ACTIONS ===== */
@@ -699,23 +699,23 @@
   display: flex;
   gap: 15px;
   padding-top: 25px;
-  border-top: 1px solid #f0f1f6;
+  border-top: 1px solid #FAF7F2;
   flex-wrap: wrap;
 }
 
 .uf-orders .btn-back {
   padding: 12px 28px;
   border-radius: 12px;
-  background: #f7f8fc;
-  color: #6b7280;
+  background: #F5EFE6;
+  color: #6B655C;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   transition: 0.3s;
 }
 
 .uf-orders .btn-back:hover {
-  background: #e7e9f2;
+  background: #E8DCC8;
   transform: translateY(-2px);
 }
 
@@ -784,7 +784,7 @@
     display: flex;
     justify-content: space-between;
     padding-top: 10px;
-    border-top: 1px solid #e7e9f2;
+    border-top: 1px solid #E8DCC8;
   }
 
   .uf-orders .order-summary {

@@ -2,8 +2,8 @@
    محصور جوا .uf-profile عشان ما يتعارض مع باقي الصفحات */
 
 .uf-profile {
-  background: #f7f8fc;
-  color: #1f2937;
+  background: #F5EFE6;
+  color: #2D2A26;
   min-height: 100vh;
   direction: rtl;
 }
@@ -26,19 +26,19 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: rgba(31, 41, 55, 0.4);
+  color: rgba(45,42,38,0.4);
   font-size: 0.85rem;
   margin-bottom: 25px;
 }
 
 .uf-profile .breadcrumb a {
-  color: rgba(31, 41, 55, 0.5);
+  color: rgba(45,42,38,0.5);
   transition: 0.3s;
   text-decoration: none;
 }
 
 .uf-profile .breadcrumb a:hover {
-  color: #667eea;
+  color: #D97757;
 }
 
 .uf-profile .breadcrumb i {
@@ -52,18 +52,18 @@
 .uf-profile .profile-header h1 {
   font-size: 2.2rem;
   font-weight: 800;
-  color: #1f2937;
+  color: #2D2A26;
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
 .uf-profile .profile-header h1 i {
-  color: #667eea;
+  color: #D97757;
 }
 
 .uf-profile .profile-subtitle {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 1rem;
   margin-top: 5px;
 }
@@ -72,8 +72,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(67, 233, 123, 0.1);
-  border: 1px solid rgba(67, 233, 123, 0.25);
+  background: rgba(26,127,55,0.1);
+  border: 1px solid rgba(26,127,55,0.25);
   color: #1f9d5a;
   padding: 14px 18px;
   border-radius: 12px;
@@ -85,13 +85,13 @@
 .uf-profile .profile-loading {
   text-align: center;
   padding: 60px 20px;
-  color: #6b7280;
+  color: #6B655C;
 }
 
 .uf-profile .profile-loading i {
   display: block;
   font-size: 2rem;
-  color: #667eea;
+  color: #D97757;
   margin-bottom: 12px;
 }
 
@@ -103,7 +103,7 @@
 
 .uf-profile .profile-card {
   background: #fff;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   border-radius: 20px;
   padding: 30px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
@@ -112,7 +112,7 @@
 .uf-profile .profile-card h3 {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #1f2937;
+  color: #2D2A26;
   margin-bottom: 22px;
   display: flex;
   align-items: center;
@@ -120,7 +120,7 @@
 }
 
 .uf-profile .profile-card h3 i {
-  color: #667eea;
+  color: #D97757;
 }
 
 .uf-profile .form-group {
@@ -129,7 +129,7 @@
 
 .uf-profile .form-group label {
   display: block;
-  color: #4b5563;
+  color: #6B655C;
   font-size: 0.85rem;
   font-weight: 600;
   margin-bottom: 6px;
@@ -139,9 +139,9 @@
   width: 100%;
   padding: 12px 16px;
   border-radius: 12px;
-  border: 1.5px solid #e7e9f2;
-  background: #f7f8fc;
-  color: #1f2937;
+  border: 1.5px solid #E8DCC8;
+  background: #F5EFE6;
+  color: #2D2A26;
   font-size: 0.95rem;
   font-family: inherit;
   transition: all 0.3s ease;
@@ -149,9 +149,9 @@
 }
 
 .uf-profile .form-group input:focus {
-  border-color: #667eea;
+  border-color: #D97757;
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  box-shadow: 0 0 0 4px rgba(217,119,87,0.1);
 }
 
 .uf-profile .field-error {
@@ -174,7 +174,7 @@
   padding: 13px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   color: #fff;
   font-weight: 700;
   font-size: 0.95rem;
@@ -189,7 +189,7 @@
 
 .uf-profile .btn-save:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 10px 30px rgba(217,119,87,0.3);
 }
 
 .uf-profile .btn-save:disabled {

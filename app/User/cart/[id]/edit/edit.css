@@ -2,8 +2,8 @@
    محصور جوا .uf-cart-edit عشان ما يتعارض مع cart.css وباقي الصفحات */
 
 .uf-cart-edit {
-  background: #f7f8fc;
-  color: #1f2937;
+  background: #F5EFE6;
+  color: #2D2A26;
   min-height: 100vh;
   padding: 20px;
   direction: rtl;
@@ -26,7 +26,7 @@
 /* ===== HEADER ===== */
 .uf-cart-edit .page-header {
   background: #fff;
-  border-bottom: 1px solid #e7e9f2;
+  border-bottom: 1px solid #E8DCC8;
   padding: 20px 0;
   margin-bottom: 40px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
@@ -43,11 +43,11 @@
 .uf-cart-edit .page-header h1 {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #1f2937;
+  color: #2D2A26;
 }
 
 .uf-cart-edit .page-header h1 i {
-  color: #667eea;
+  color: #D97757;
   margin-left: 10px;
 }
 
@@ -55,22 +55,22 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.85rem;
 }
 
 .uf-cart-edit .breadcrumb-custom a {
-  color: #6b7280;
+  color: #6B655C;
   transition: 0.3s;
 }
 
 .uf-cart-edit .breadcrumb-custom a:hover {
-  color: #667eea;
+  color: #D97757;
 }
 
 .uf-cart-edit .breadcrumb-custom i {
   font-size: 0.5rem;
-  color: #d1d5db;
+  color: #E8DCC8;
 }
 
 /* ===== PRODUCT DETAIL ===== */
@@ -78,10 +78,10 @@
   max-width: 1000px;
   margin: 0 auto;
   background: #fff;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   border-radius: 24px;
   padding: 30px;
-  box-shadow: 0 18px 45px rgba(31, 41, 55, 0.08);
+  box-shadow: 0 18px 45px rgba(45,42,38,0.08);
 }
 
 .uf-cart-edit .product-detail-grid {
@@ -100,7 +100,7 @@
   height: 400px;
   object-fit: cover;
   border-radius: 20px;
-  border: 1px solid #e7e9f2;
+  border: 1px solid #E8DCC8;
   display: block;
 }
 
@@ -110,11 +110,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f7f8fc;
+  background: #F5EFE6;
   border-radius: 20px;
   font-size: 4rem;
-  color: #d1d5db;
-  border: 1px solid #e7e9f2;
+  color: #E8DCC8;
+  border: 1px solid #E8DCC8;
 }
 
 /* ===== PRODUCT INFO ===== */
@@ -122,8 +122,8 @@
   display: inline-block;
   padding: 6px 18px;
   border-radius: 30px;
-  background: rgba(102, 126, 234, 0.15);
-  color: #667eea;
+  background: rgba(217,119,87,0.15);
+  color: #D97757;
   font-size: 0.85rem;
   margin-bottom: 15px;
 }
@@ -132,7 +132,7 @@
   font-size: 2.2rem;
   font-weight: 800;
   margin-bottom: 15px;
-  color: #1f2937;
+  color: #2D2A26;
 }
 
 .uf-cart-edit .product-price-detail {
@@ -145,13 +145,13 @@
 .uf-cart-edit .product-price-detail .new {
   font-size: 2rem;
   font-weight: 700;
-  color: #667eea;
+  color: #D97757;
 }
 
 .uf-cart-edit .product-stock {
   padding: 15px 20px;
-  background: #f7f8fc;
-  border: 1px solid #e7e9f2;
+  background: #F5EFE6;
+  border: 1px solid #E8DCC8;
   border-radius: 12px;
   margin-bottom: 25px;
   display: flex;
@@ -161,12 +161,12 @@
 }
 
 .uf-cart-edit .in-stock {
-  color: #43e97b;
+  color: #1a7f37;
   font-weight: 600;
 }
 
 .uf-cart-edit .stock-count {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.9rem;
 }
 
@@ -177,11 +177,11 @@
 .uf-cart-edit .product-description h3 {
   font-size: 1rem;
   margin-bottom: 10px;
-  color: #374151;
+  color: #2D2A26;
 }
 
 .uf-cart-edit .product-description p {
-  color: #6b7280;
+  color: #6B655C;
   line-height: 1.8;
 }
 
@@ -221,13 +221,13 @@
 .uf-cart-edit .edit-loading {
   text-align: center;
   padding: 60px 20px;
-  color: #6b7280;
+  color: #6B655C;
 }
 
 .uf-cart-edit .edit-loading i {
   display: block;
   font-size: 2rem;
-  color: #667eea;
+  color: #D97757;
   margin-bottom: 12px;
 }
 
@@ -242,17 +242,17 @@
   display: block;
   font-weight: 700;
   margin-bottom: 8px;
-  color: #1f2937;
+  color: #2D2A26;
 }
 
 .uf-cart-edit .size-select {
   border-radius: 12px;
-  border: 1.5px solid #e7e9f2;
+  border: 1.5px solid #E8DCC8;
   height: 49px;
   padding: 0 16px;
   font-size: 0.95rem;
   font-family: inherit;
-  color: #1f2937;
+  color: #2D2A26;
   background: #fff;
   width: 100%;
   transition: 0.3s;
@@ -261,14 +261,14 @@
 }
 
 .uf-cart-edit .size-select:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.08);
+  border-color: #D97757;
+  box-shadow: 0 0 0 4px rgba(217,119,87,0.08);
 }
 
 .uf-cart-edit .quantity-selector {
   display: flex;
   align-items: center;
-  border: 1.5px solid #e7e9f2;
+  border: 1.5px solid #E8DCC8;
   border-radius: 12px;
   overflow: hidden;
   background: #fff;
@@ -278,16 +278,16 @@
 .uf-cart-edit .quantity-selector button {
   width: 46px;
   height: 46px;
-  background: #f7f8fc;
+  background: #F5EFE6;
   border: none;
-  color: #374151;
+  color: #2D2A26;
   font-size: 1.2rem;
   cursor: pointer;
   transition: 0.3s;
 }
 
 .uf-cart-edit .quantity-selector button:hover {
-  background: #667eea;
+  background: #D97757;
   color: #fff;
 }
 
@@ -298,7 +298,7 @@
   text-align: center;
   background: transparent;
   border: none;
-  color: #1f2937;
+  color: #2D2A26;
   font-size: 1rem;
   font-family: inherit;
   outline: none;
@@ -317,7 +317,7 @@
   padding: 14px 30px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #D97757, #B85C3F);
   color: #fff;
   font-weight: 600;
   font-size: 1rem;
@@ -329,7 +329,7 @@
 
 .uf-cart-edit .btn-update:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 10px 30px rgba(217,119,87,0.3);
 }
 
 .uf-cart-edit .btn-update:disabled {
@@ -341,10 +341,10 @@
   display: block;
   width: 100%;
   padding: 14px 30px;
-  border: 2px solid #e7e9f2;
+  border: 2px solid #E8DCC8;
   border-radius: 12px;
-  background: #f7f8fc;
-  color: #6b7280;
+  background: #F5EFE6;
+  color: #6B655C;
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
@@ -354,18 +354,18 @@
 }
 
 .uf-cart-edit .btn-cancel:hover {
-  background: #e7e9f2;
+  background: #E8DCC8;
   transform: translateY(-2px);
 }
 
 .uf-cart-edit .product-meta {
   margin-top: 25px;
   padding-top: 25px;
-  border-top: 1px solid #e7e9f2;
+  border-top: 1px solid #E8DCC8;
 }
 
 .uf-cart-edit .product-meta p {
-  color: #6b7280;
+  color: #6B655C;
   font-size: 0.85rem;
   margin-bottom: 8px;
 }
