@@ -43,9 +43,9 @@ export default function RecentOrders({ orders }: RecentOrdersProps) {
                   <td>{order.total_amount} شيكل</td>
                   <td>
                     <span className={`status ${order.status}`}>
-                      {order.status === "pending"
+                      {order.status === "قيد_المراجعة"
                         ? "قيد الانتظار"
-                        : order.status === "completed"
+                        : order.status === "مقبول"
                           ? "مكتمل"
                           : order.status}
                     </span>

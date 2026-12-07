@@ -78,14 +78,14 @@ export default function OrdersPage() {
         { withCredentials: true },
       );
 
-      if (status === "pending") {
+      if (status === "قيد_المراجعة") {
         // إذا الفلتر "قيد المراجعة" → الطلب الملغي بنشيله من القائمة
         setOrders(orders.filter((order) => order.id !== orderId));
       } else {
         // غير هيك → بنغير حالته لملغي
         setOrders(
           orders.map((order) =>
-            order.id === orderId ? { ...order, status: "cancelled" } : order,
+            order.id === orderId ? { ...order, status: "ملغي" } : order,
           ),
         );
       }
@@ -100,9 +100,9 @@ export default function OrdersPage() {
   // أزرار الفلتر (القيم نفس اللي بقاعدة البيانات)
   const filters = [
     { value: "", label: "الكل" },
-    { value: "pending", label: "قيد المراجعة" },
-    { value: "completed", label: "مقبول" },
-    { value: "cancelled", label: "ملغي" },
+    { value: "قيد_المراجعة", label: "قيد المراجعة" },
+    { value: "مقبول", label: "مقبول" },
+    { value: "ملغي", label: "ملغي" },
   ];
 
   return (

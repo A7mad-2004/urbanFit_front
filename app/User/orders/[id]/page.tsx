@@ -81,7 +81,7 @@ function OrderDetailsPage() {
         `${process.env.NEXT_PUBLIC_API_URL}/orders/${order.id}`,
         { withCredentials: true },
       );
-      setOrder({ ...order, status: "cancelled" });
+      setOrder({ ...order, status: "ملغي" });
       setSuccess(res.data.message || "تم إلغاء الطلب بنجاح");
     } catch (error: any) {
       setError(error.response?.data?.message || "حدث خطأ أثناء إلغاء الطلب");
@@ -160,12 +160,12 @@ function OrderDetailsPage() {
                   </p>
                 </div>
 
-                {order.status === "pending" ? (
+                {order.status === "قيد_المراجعة" ? (
                   <span className="order-status status-pending">قيد المراجعة</span>
-                ) : order.status === "completed" ? (
+                ) : order.status === "مقبول" ? (
                   <span className="order-status status-shipped">مقبول</span>
                 ) : (
-                  <span className="order-status status-cancelled">ملغي</span>
+                  <span className="order-status status-cancelled">{order.status}</span>
                 )}
               </div>
 
@@ -269,7 +269,7 @@ function OrderDetailsPage() {
                   <i className="fas fa-arrow-right"></i> العودة إلى الطلبات
                 </Link>
 
-                {order.status === "pending" && (
+                {order.status === "قيد_المراجعة" && (
                   <button className="btn-cancel" onClick={handleCancel} disabled={cancelling}>
                     <i className="fas fa-times"></i>{" "}
                     {cancelling ? "جاري الإلغاء..." : "إلغاء الطلب"}

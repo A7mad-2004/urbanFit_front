@@ -36,12 +36,12 @@ export default function OrderCard({ order, index, cancelling, onCancel }: OrderC
           </span>
         </div>
 
-        {order.status === "pending" ? (
+        {order.status === "قيد_المراجعة" ? (
           <span className="order-status status-pending">قيد المراجعة</span>
-        ) : order.status === "completed" ? (
+        ) : order.status === "مقبول" ? (
           <span className="order-status status-delivered">مقبول</span>
         ) : (
-          <span className="order-status status-cancelled">ملغي</span>
+          <span className="order-status status-cancelled">{order.status}</span>
         )}
       </div>
 
@@ -85,7 +85,7 @@ export default function OrderCard({ order, index, cancelling, onCancel }: OrderC
         </Link>
 
         {/* الإلغاء مسموح بس إذا الطلب لسا قيد المراجعة */}
-        {order.status === "pending" && (
+        {order.status === "قيد_المراجعة" && (
           <button
             className="btn-cancel-order"
             onClick={() => onCancel(order.id)}
