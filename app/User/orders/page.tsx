@@ -102,6 +102,8 @@ export default function OrdersPage() {
     { value: "", label: "الكل" },
     { value: "قيد_المراجعة", label: "قيد المراجعة" },
     { value: "مقبول", label: "مقبول" },
+    { value: "مرفوض", label: "مرفوض" },
+    { value: "مرجع", label: "مرجع" },
     { value: "ملغي", label: "ملغي" },
   ];
 

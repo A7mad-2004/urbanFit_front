@@ -102,6 +102,44 @@
   color: #D97757;
 }
 
+.uf-header .icon-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+/* الرقم الصغير على أيقونة السلة والطلبات */
+.uf-header .count-badge {
+  position: absolute;
+  top: -8px;
+  left: -12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  background: #D97757;
+  border: 2px solid #F5EFE6;
+  border-radius: 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  animation: badgePop 0.3s ease;
+}
+
+@keyframes badgePop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uf-header .count-badge {
+    animation: none;
+  }
+}
+
 .uf-header .profile-icon {
   display: flex;
   align-items: center;
@@ -171,13 +209,88 @@
   transform: translateY(-2px);
 }
 
+/* زر القائمة (☰): مخفي على الشاشات الكبيرة */
+.uf-header .menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #E8DCC8;
+  border-radius: 50%;
+  background: transparent;
+  color: #2D2A26;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.uf-header .menu-toggle:hover {
+  border-color: #D97757;
+  color: #D97757;
+}
+
+/* ===== التابلت والجوال: الروابط بتنفتح من زر القائمة ===== */
 @media (max-width: 768px) {
+  .uf-header .menu-toggle {
+    display: inline-flex;
+  }
+
   .uf-header .nav-links {
     display: none;
   }
 
+  /* القائمة المفتوحة: تحت الهيدر مباشرة وبعرض الشاشة */
+  .uf-header .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 6px 20px;
+    background: #F5EFE6;
+    border-bottom: 1px solid #E8DCC8;
+    box-shadow: 0 12px 24px rgba(45, 42, 38, 0.08);
+  }
+
+  .uf-header .nav-links.open a {
+    display: block;
+    padding: 13px 0;
+    border-bottom: 1px solid #E8DCC8;
+  }
+
+  .uf-header .nav-links.open li:last-child a {
+    border-bottom: none;
+  }
+
+  .uf-header .nav-links.open a::after {
+    display: none;
+  }
+
   .uf-header .nav-actions {
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    gap: 12px;
+  }
+}
+
+/* ===== الجوال الصغير: الأزرار أيقونات بس عشان كله يجي بسطر واحد ===== */
+@media (max-width: 480px) {
+  .uf-header .logo {
+    font-size: 1.4rem;
+  }
+
+  .uf-header .btn-label {
+    display: none;
+  }
+
+  .uf-header .btn-logout,
+  .uf-header .btn-login,
+  .uf-header .btn-signup {
+    padding: 9px 12px;
+  }
+
+  .uf-header .nav-actions {
+    gap: 10px;
   }
 }

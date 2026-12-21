@@ -12,6 +12,7 @@ import "./landing.css";
 import axios from "axios";
 import { checkLogin } from "@/services/authService";
 
+
 export default function LandingPage() {
   const [data, setData] = useState<any>([]);
   const [loading, setLoading] = useState(true);

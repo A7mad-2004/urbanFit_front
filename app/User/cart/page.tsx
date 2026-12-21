@@ -12,9 +12,11 @@ export default function CartPage() {
   const router = useRouter();
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [total, setTotal] = useState(0);
   const [couponCode, setCouponCode] = useState("");
   const [recommendations, setRecommendations] = useState(0);
+
+  // المجموع بينحسب من المنتجات نفسها، فبيتحدث لحاله بعد الحذف
+  const total = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
   // جلب السلة من الباك إند
   useEffect(() => {
@@ -24,7 +26,6 @@ export default function CartPage() {
           withCredentials: true,
         });
         setItems(res.data.data.items || []);
-        setTotal(res.data.data.total || 0);
         setRecommendations(res.data.data.recommendations || []);
       } catch (error) {
         console.error("خطأ في جلب السلة", error);

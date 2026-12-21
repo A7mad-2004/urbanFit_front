@@ -1,0 +1,190 @@
+/* توقع المبيعات: نفس شكل كروت الداشبورد بألوان هويتنا
+   كل الستايلات جوا .uf-forecast عشان ما تأثر على باقي صفحات الأدمن */
+
+.uf-forecast .forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* نصين متساويين */
+  gap: 12px;
+}
+
+.uf-forecast .forecast-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+}
+
+.uf-forecast .forecast-card p {
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+  color: #6b655c;
+}
+
+.uf-forecast .forecast-card h3 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #2d2a26;
+}
+
+.uf-forecast .forecast-card h3 small {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b655c;
+}
+
+/* الكرت الكبير: بطول الكرتين اللي جنبه */
+.uf-forecast .forecast-card.main {
+  grid-row: span 2;
+}
+
+.uf-forecast .forecast-card.main p {
+  font-size: 1rem;
+}
+
+.uf-forecast .forecast-card.main h3 {
+  font-size: 3rem;
+}
+
+/* شرح الطريقة تحت الرقم */
+.uf-forecast .method-note {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #6b655c;
+}
+
+/* نسبة النمو */
+.uf-forecast .growth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.uf-forecast .growth-badge.up {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.uf-forecast .growth-badge.down {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.uf-forecast .growth-badge.flat {
+  background: #f5efe6;
+  color: #6b655c;
+}
+
+/* الملاحظة تحت الكروت */
+.uf-forecast .forecast-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #6b655c;
+}
+
+.uf-forecast .forecast-note i {
+  color: #d97757;
+}
+
+/* ما في بيانات كفاية */
+.uf-forecast .forecast-empty {
+  padding: 50px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+}
+
+.uf-forecast .forecast-empty i {
+  margin-bottom: 14px;
+  font-size: 2.2rem;
+  color: #d97757;
+}
+
+.uf-forecast .forecast-empty h3 {
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d2a26;
+}
+
+.uf-forecast .forecast-empty p {
+  font-size: 0.9rem;
+  color: #6b655c;
+}
+
+/* ===== النتيجة ===== */
+.uf-forecast .forecast-result {
+  animation: forecastFadeUp 0.5s ease backwards;
+}
+
+.uf-forecast .forecast-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.uf-forecast .forecast-footer .btn-analyze {
+  margin-right: auto; /* الزر على الشمال دايماً */
+  min-width: 160px;
+  padding: 9px 18px;
+  font-size: 0.85rem;
+}
+
+.uf-forecast .forecast-result .forecast-empty {
+  margin-bottom: 0;
+}
+
+@keyframes forecastFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* اللي مسكّر الحركة من إعدادات جهازه */
+@media (prefers-reduced-motion: reduce) {
+  .uf-forecast * {
+    animation: none !important;
+  }
+}
+
+/* الشاشات المتوسطة: الرقم الكبير أصغر شوي */
+@media (max-width: 1150px) {
+  .uf-forecast .forecast-card.main h3 {
+    font-size: 2.4rem;
+  }
+}
+
+/* الموبايل: الكروت تحت بعض */
+@media (max-width: 768px) {
+  .uf-forecast .forecast-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .uf-forecast .forecast-card.main {
+    grid-row: auto;
+  }
+
+  .uf-forecast .forecast-card h3,
+  .uf-forecast .forecast-card.main h3 {
+    font-size: 1.9rem;
+    white-space: normal;
+  }
+}

@@ -1,0 +1,214 @@
+/* تحليل العملاء: الجدول من orders.css، وهون الكروت والفئات
+   كل الستايلات جوا .uf-analysis عشان ما تأثر على باقي صفحات الأدمن */
+
+/* ===== كروت الفئات ===== */
+.uf-analysis .segment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.uf-analysis .segment-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px 18px;
+  text-align: right;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.uf-analysis .segment-card:hover {
+  border-color: #d97757;
+}
+
+/* الفئة المختارة */
+.uf-analysis .segment-card.active {
+  background: #fdf6f1;
+  border-color: #d97757;
+  box-shadow: inset 0 0 0 1px #d97757;
+}
+
+/* كرت "كل العملاء" بياخد مكان كرتين */
+.uf-analysis .segment-card.all {
+  grid-column: span 2;
+}
+
+.uf-analysis .segment-card p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2d2a26;
+}
+
+.uf-analysis .segment-card h3 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #2d2a26;
+}
+
+.uf-analysis .segment-card.all h3 {
+  font-size: 2.6rem;
+}
+
+.uf-analysis .segment-card > span {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #6b655c;
+}
+
+/* ===== ألوان الفئات (النقطة بالكرت والشارة بالجدول) ===== */
+.uf-analysis .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.uf-analysis .segment-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.uf-analysis .dot.Champions { background: #059669; }
+.uf-analysis .segment-badge.Champions { background: #d1fae5; color: #047857; }
+
+.uf-analysis .dot.Loyal-Customers { background: #d97757; }
+.uf-analysis .segment-badge.Loyal-Customers { background: #fbe6dc; color: #b85c3f; }
+
+.uf-analysis .dot.Potential-Loyalists { background: #d97706; }
+.uf-analysis .segment-badge.Potential-Loyalists { background: #fef3c7; color: #b45309; }
+
+.uf-analysis .dot.Regular-Customers { background: #8a7a5f; }
+.uf-analysis .segment-badge.Regular-Customers { background: #efe7da; color: #6b655c; }
+
+.uf-analysis .dot.At-Risk { background: #dc2626; }
+.uf-analysis .segment-badge.At-Risk { background: #fee2e2; color: #dc2626; }
+
+.uf-analysis .dot.Lost-Customers { background: #2d2a26; }
+.uf-analysis .segment-badge.Lost-Customers { background: #e7e2da; color: #2d2a26; }
+
+/* ===== الجدول ===== */
+/* سطر الشرح فوق الجدول */
+.uf-analysis .table-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 10px 14px;
+  background: #faf7f2;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #6b655c;
+}
+
+.uf-analysis .table-note i {
+  margin-top: 4px;
+  color: #d97757;
+}
+
+/* الفئة بيطلع شرحها لما يقرب الماوس */
+.uf-analysis .segment-badge[title] {
+  cursor: help;
+}
+
+/* السطر الصغير تحت الاسم وتحت الدرجة */
+.uf-analysis .cell-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: #8a8278;
+}
+
+/* ===== النتيجة ===== */
+.uf-analysis .analysis-result {
+  animation: analysisFadeUp 0.5s ease backwards;
+}
+
+.uf-analysis .analysis-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+/* orders.css بيخلي الأزرار المسكّرة باهتة، وزر التحليل لازم يضل واضح وهو بيحلل */
+.uf-analysis .btn-analyze:disabled {
+  opacity: 1;
+}
+
+.uf-analysis .analysis-footer .btn-analyze {
+  min-width: 160px;
+  padding: 9px 18px;
+  font-size: 0.85rem;
+}
+
+/* ما في طلبات مقبولة */
+.uf-analysis .analysis-empty {
+  padding: 50px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+}
+
+.uf-analysis .analysis-empty i {
+  margin-bottom: 14px;
+  font-size: 2.2rem;
+  color: #d97757;
+}
+
+.uf-analysis .analysis-empty h3 {
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d2a26;
+}
+
+.uf-analysis .analysis-empty p {
+  font-size: 0.9rem;
+  color: #6b655c;
+}
+
+@keyframes analysisFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uf-analysis .analysis-result {
+    animation: none;
+  }
+}
+
+/* ===== الشاشات المتوسطة: كرتين بالسطر ===== */
+@media (max-width: 1150px) {
+  .uf-analysis .segment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===== الموبايل ===== */
+@media (max-width: 480px) {
+  .uf-analysis .segment-card {
+    padding: 14px;
+  }
+
+  .uf-analysis .segment-card h3 {
+    font-size: 1.6rem;
+  }
+}

@@ -9,6 +9,7 @@ interface NavbarProps {
 }
 export default function Navbar({ isloggedIn }: NavbarProps) {
   const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false); // قائمة الروابط على الجوال
   
   const handleLogout = async () => {
     try {
@@ -31,7 +32,8 @@ export default function Navbar({ isloggedIn }: NavbarProps) {
           <div className="logo">
             Urban<span>Fit</span>
           </div>
-          <ul className="nav-links">
+          {/* على الجوال بتطلع تحت الهيدر لما يضغط زر القائمة */}
+          <ul className={`nav-links ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(false)}>
             <li>
               <Link href="#hero">الرئيسية</Link>
             </li>
@@ -49,32 +51,30 @@ export default function Navbar({ isloggedIn }: NavbarProps) {
             </li>
           </ul>
           <div className="nav-actions">
-            <Link href="/User/cart" className="cart-icon">
-              <i className="fas fa-shopping-cart"></i>
-            </Link>
-            {isloggedIn && (
-              <Link href="/User/orders" className="cart-icon" title="طلباتي">
-                <i className="fas fa-box"></i>
-              </Link>
-            )}
             {isloggedIn ? (
-              <Link href="/User/profile" className="btn-login">
-                <i className="fas fa-user"></i> الملف الشخصي
+              <Link href="/User/profile" className="btn-login" title="الملف الشخصي">
+                <i className="fas fa-user"></i> <span className="btn-label">الملف الشخصي</span>
               </Link>
             ) : (
-              <Link href="/login" className="btn-login">
-                <i className="fas fa-user"></i> تسجيل الدخول
+              <Link href="/login" className="btn-login" title="تسجيل الدخول">
+                <i className="fas fa-user"></i> <span className="btn-label">تسجيل الدخول</span>
               </Link>
             )}
             {isloggedIn && (
-              <button
-                onClick={handleLogout}
-                className="btn-logout"
-                style={{ marginRight: "10px" }}
-              >
-                <i className="fas fa-sign-out-alt"></i> تسجيل خروج
+              <button onClick={handleLogout} className="btn-logout" title="تسجيل خروج">
+                <i className="fas fa-sign-out-alt"></i> <span className="btn-label">تسجيل خروج</span>
               </button>
             )}
+
+            {/* زر القائمة: بيبين بس على الجوال والتابلت */}
+            <button
+              className="menu-toggle"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="القائمة"
+              aria-expanded={menuOpen}
+            >
+              <i className={`fas ${menuOpen ? "fa-xmark" : "fa-bars"}`}></i>
+            </button>
           </div>
         </nav>
       </div>

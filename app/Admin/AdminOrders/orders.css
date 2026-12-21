@@ -1,0 +1,452 @@
+/* طلبات الأدمن (القائمة والتفاصيل): نفس شكل Blade بألوان هويتنا
+   كل الستايلات جوا .uf-orders عشان ما تأثر على باقي الصفحات */
+
+.uf-orders .orders-filter,
+.uf-orders .orders-card {
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+}
+
+/* ===== البحث والفلتر ===== */
+.uf-orders .orders-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 16px;
+}
+
+.uf-orders .search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+}
+
+.uf-orders .search-box:focus-within,
+.uf-orders .filter-select:focus {
+  border-color: #d97757;
+}
+
+.uf-orders .search-box i {
+  color: #8a8278;
+}
+
+.uf-orders .search-box input {
+  min-width: 200px;
+  padding: 11px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  color: #2d2a26;
+}
+
+/* السيلكت: شلنا شكل المتصفح وحطينا سهم خاص فينا */
+.uf-orders .filter-select {
+  appearance: none;
+  min-width: 150px;
+  padding: 11px 14px 11px 38px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23b85c3f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat left 14px center / 11px;
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.9rem;
+  color: #2d2a26;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.uf-orders .filter-select:hover {
+  border-color: #d97757;
+}
+
+/* القائمة المفتوحة: المتصفح اللي ما بيدعمها بيعرض قائمته العادية */
+@supports (appearance: base-select) {
+  .uf-orders .filter-select,
+  .uf-orders .filter-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .uf-orders .filter-select::picker-icon {
+    display: none;
+  }
+
+  .uf-orders .filter-select::picker(select) {
+    margin-top: 6px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #e8dcc8;
+    border-radius: 8px;
+  }
+
+  .uf-orders .filter-select option {
+    padding: 9px 12px;
+    border-radius: 6px;
+    color: #2d2a26;
+  }
+
+  .uf-orders .filter-select option:hover,
+  .uf-orders .filter-select option:focus {
+    background: #f5efe6;
+    outline: none;
+  }
+
+  .uf-orders .filter-select option:checked {
+    font-weight: 600;
+    color: #b85c3f;
+  }
+
+  /* علامة الصح على آخر السطر */
+  .uf-orders .filter-select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: #d97757;
+  }
+}
+
+/* ===== الرسائل ===== */
+.uf-orders .alert {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.uf-orders .alert.success {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.uf-orders .alert.error {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* ===== الجدول ===== */
+.uf-orders .table-wrapper {
+  overflow-x: auto;
+}
+
+.uf-orders table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.uf-orders th {
+  padding: 12px 15px;
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #6b655c;
+  border-bottom: 1px solid #e8dcc8;
+  white-space: nowrap;
+}
+
+.uf-orders td {
+  padding: 14px 15px;
+  text-align: right;
+  font-size: 0.9rem;
+  color: #2d2a26;
+  border-bottom: 1px solid #f5efe6;
+  white-space: nowrap;
+}
+
+.uf-orders tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.uf-orders tbody tr:hover {
+  background: #faf7f2;
+}
+
+.uf-orders .table-empty {
+  padding: 30px 15px;
+  text-align: center;
+  color: #8a8278;
+}
+
+/* ===== حالات الطلب (نفس القيم بالداتابيز) ===== */
+.uf-orders .status {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.uf-orders .status.قيد_المراجعة {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.uf-orders .status.مقبول {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.uf-orders .status.مرفوض,
+.uf-orders .status.ملغي {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.uf-orders .status.مرجع {
+  background: #e8dcc8;
+  color: #6b655c;
+}
+
+.uf-orders .btn-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #b85c3f;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.uf-orders .btn-view:hover {
+  background: #d97757;
+  border-color: #d97757;
+  color: #fff;
+}
+
+.uf-orders .row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.uf-orders .btn-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: #f5efe6;
+  border: 1px solid #e8dcc8;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b655c;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.uf-orders .btn-return:hover:not(:disabled) {
+  background: #e8dcc8;
+  color: #2d2a26;
+}
+
+.uf-orders button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== صفحة التفاصيل ===== */
+.uf-orders .order-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  margin-bottom: 12px;
+}
+
+.uf-orders .back-link {
+  font-size: 0.9rem;
+  color: #6b655c;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.uf-orders .back-link:hover {
+  color: #d97757;
+}
+
+.uf-orders .btn-print,
+.uf-orders .btn-accept,
+.uf-orders .btn-reject {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.uf-orders .btn-print {
+  background: #2d2a26;
+  color: #f5efe6;
+}
+
+.uf-orders .btn-print:hover {
+  background: #1a1815;
+}
+
+.uf-orders .order-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.uf-orders .card-title {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d2a26;
+}
+
+.uf-orders .info-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5efe6;
+  font-size: 0.9rem;
+}
+
+.uf-orders .info-list > div:last-child {
+  border-bottom: none;
+}
+
+.uf-orders .info-list dt {
+  flex-shrink: 0;
+  color: #6b655c;
+}
+
+.uf-orders .info-list dd {
+  font-weight: 600;
+  color: #2d2a26;
+  overflow-wrap: anywhere;
+}
+
+.uf-orders .order-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e8dcc8;
+}
+
+.uf-orders .order-actions button {
+  flex: 1;
+}
+
+.uf-orders .btn-accept {
+  background: #047857;
+  color: #fff;
+}
+
+.uf-orders .btn-accept:hover:not(:disabled) {
+  background: #065f46;
+}
+
+.uf-orders .btn-reject {
+  background: #fff;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.uf-orders .btn-reject:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+/* ===== منتجات الطلب ===== */
+.uf-orders .item-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.uf-orders .item-product img,
+.uf-orders .item-noimage {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid #e8dcc8;
+  border-radius: 6px;
+}
+
+.uf-orders .item-noimage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #faf7f2;
+  color: #d8cdbb;
+}
+
+.uf-orders .order-totals {
+  max-width: 340px;
+  margin-top: 12px;
+  margin-inline-start: auto;
+  font-size: 0.9rem;
+  color: #6b655c;
+}
+
+.uf-orders .order-totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.uf-orders .order-totals .total {
+  border-top: 1px solid #e8dcc8;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2d2a26;
+}
+
+.uf-orders .order-totals .total strong {
+  color: #b85c3f;
+}
+
+/* ===== التحميل ===== */
+.uf-orders .orders-loading {
+  padding: 60px 20px;
+  text-align: center;
+  color: #6b655c;
+}
+
+.uf-orders .orders-loading i {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+  color: #d97757;
+}
+
+/* ===== الموبايل ===== */
+@media (max-width: 768px) {
+  .uf-orders .search-box,
+  .uf-orders .filter-select {
+    width: 100%;
+  }
+
+  .uf-orders .order-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uf-orders .order-totals {
+    max-width: none;
+  }
+}

@@ -19,7 +19,6 @@ function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [remember, setRemember] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
@@ -208,18 +207,8 @@ function LoginForm() {
               )}
             </div>
 
-            {/* تذكرني */}
-            <div className="flex justify-between items-center my-4">
-              <label className="text-[#6B655C] text-sm flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={remember}
-                  // معناه
-                  onChange={(e) => setRemember(e.target.checked)}
-                  className="accent-[#D97757] w-4 h-4 rounded"
-                />
-                تذكرني
-              </label>
+            {/* نسيت كلمة المرور */}
+            <div className="flex justify-end my-4">
               <Link
                 href="/forgot-password"
                 className="text-[#D97757] text-sm font-semibold hover:text-[#B85C3F] transition-colors"

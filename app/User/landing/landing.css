@@ -152,17 +152,6 @@ a {
     gap: 15px;
 }
 
-.cart-icon {
-    position: relative;
-    font-size: 1.3rem;
-    color: #2D2A26;
-    transition: 0.3s;
-}
-
-.cart-icon:hover {
-    color: #D97757;
-}
-
 .profile-icon {
     display: flex;
     align-items: center;
@@ -247,6 +236,88 @@ a {
     background: rgba(245,87,108,0.15);
     border-color: #f5576c;
     transform: translateY(-2px);
+}
+
+/* زر القائمة (☰): مخفي على الشاشات الكبيرة */
+.menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #E8DCC8;
+    border-radius: 50%;
+    background: transparent;
+    color: #2D2A26;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-toggle:hover {
+    border-color: #D97757;
+    color: #D97757;
+}
+
+.btn-login,
+.btn-logout {
+    white-space: nowrap;
+}
+
+/* ===== التابلت والجوال: الروابط بتنفتح من زر القائمة ===== */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    /* القائمة المفتوحة: تحت الهيدر مباشرة وبعرض الشاشة */
+    .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 6px 20px;
+        background: #F5EFE6;
+        border-bottom: 1px solid #E8DCC8;
+        box-shadow: 0 12px 24px rgba(45,42,38,0.08);
+    }
+
+    .nav-links.open a {
+        display: block;
+        padding: 13px 0;
+        border-bottom: 1px solid #E8DCC8;
+    }
+
+    .nav-links.open li:last-child a {
+        border-bottom: none;
+    }
+
+    .nav-links.open a::after {
+        display: none;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+}
+
+/* ===== الجوال الصغير: الأزرار أيقونات بس عشان كله يجي بسطر واحد ===== */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.4rem;
+    }
+
+    .btn-label {
+        display: none;
+    }
+
+    .btn-login,
+    .btn-logout {
+        padding: 9px 12px;
+    }
 }
 
 /* ===== HERO ===== */

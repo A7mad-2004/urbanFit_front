@@ -18,15 +18,16 @@ export default function CartSummary({
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [couponCode, setCouponCode] = useState("");
-  const [discount, setDiscount] = useState(0);
-  const [newTotal, setNewTotal] = useState<number | null>(null);
+  const [discountRate, setDiscountRate] = useState(0); // نسبة الخصم (0.1 = 10%)
   const [loading, setLoading] = useState(false);
+
+  // الخصم بينحسب من النسبة، فبيضل صح لو انحذف منتج بعد تطبيق الكوبون
+  const discount = total * discountRate;
 
   const applyCoupon = async () => {
     setError("");
     setSuccess("");
-    setDiscount(0);
-    setNewTotal(null);
+    setDiscountRate(0);
 
     if (!couponCode.trim()) {
       setError("يرجى إدخال كود الخصم");
@@ -51,8 +52,7 @@ export default function CartSummary({
 
       if (res.data.valid) {
         setSuccess(res.data.message);
-        setDiscount(res.data.discount);
-        setNewTotal(res.data.new_total);
+        setDiscountRate(res.data.discount / total);
       }
     } catch (error: any) {
       const message =
@@ -95,7 +95,7 @@ export default function CartSummary({
         <div className="summary-total">
           <span>الإجمالي الكلي:</span>
           <strong>
-            {(newTotal !== null ? newTotal : total).toFixed(2)} شيكل
+            {(total - discount).toFixed(2)} شيكل
           </strong>
         </div>
         {error && (
@@ -147,8 +147,7 @@ export default function CartSummary({
               setCouponCode(e.target.value);
               setError("");
               setSuccess("");
-              setDiscount(0);
-              setNewTotal(null);
+              setDiscountRate(0);
             }}
           />
 

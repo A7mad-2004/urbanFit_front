@@ -6,7 +6,7 @@ interface OrderCardProps {
     id: number;
     status: string;
     total_amount: number;
-    created_at: string;
+    created_at: string | null; // في طلبات قديمة بالداتابيز بدون تاريخ
     items_count: number;
     total_quantity: number;
     items: {
@@ -32,7 +32,7 @@ export default function OrderCard({ order, index, cancelling, onCancel }: OrderC
           <span className="order-number"> رقم الطلب : ({order.id})</span>
           <span className="order-date">
             <i className="fas fa-calendar-alt"></i>
-            {order.created_at.slice(0, 10)}
+            {order.created_at?.slice(0, 10) ?? "—"}
           </span>
         </div>
 

@@ -36,6 +36,8 @@ export default function Sidebar({ isOpen, closeSidebar }: SidebarProps) {
     { name: "الطلبات", path: "/Admin/AdminOrders", icon: "fa-shopping-cart" },
     { name: "العملاء", path: "/Admin/customers", icon: "fa-users" },
     { name: "الكوبونات", path: "/Admin/coupons", icon: "fa-ticket" },
+    { name: "توقع المبيعات", path: "/Admin/sales-forecast", icon: "fa-chart-line" },
+    { name: "تحليل العملاء", path: "/Admin/customer-analysis", icon: "fa-users-viewfinder" },
   ];
 
   return (

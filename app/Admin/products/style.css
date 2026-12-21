@@ -1,0 +1,358 @@
+/* منتجات الأدمن: نفس شكل Blade بألوان هويتنا وقياسات الداشبورد
+   كل الستايلات جوا .uf-products عشان ما تأثر على باقي الصفحات */
+
+/* ===== مستطيل الفلاتر وزر الإضافة ===== */
+.uf-products .products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+}
+
+.uf-products .products-actions {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.uf-products .search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+}
+
+.uf-products .search-box:focus-within,
+.uf-products .filter-select:focus {
+  border-color: #d97757;
+}
+
+.uf-products .search-box i {
+  color: #8a8278;
+}
+
+.uf-products .search-box input {
+  min-width: 200px;
+  padding: 11px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  color: #2d2a26;
+}
+
+/* السيلكت: شلنا شكل المتصفح وحطينا سهم خاص فينا */
+.uf-products .filter-select {
+  appearance: none;
+  min-width: 150px;
+  padding: 11px 14px 11px 38px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23b85c3f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat left 14px center / 11px;
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.9rem;
+  color: #2d2a26;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.uf-products .filter-select:hover {
+  border-color: #d97757;
+}
+
+/* القائمة المفتوحة: المتصفح اللي ما بيدعمها بيعرض قائمته العادية */
+@supports (appearance: base-select) {
+  .uf-products .filter-select,
+  .uf-products .filter-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .uf-products .filter-select::picker-icon {
+    display: none;
+  }
+
+  .uf-products .filter-select::picker(select) {
+    margin-top: 6px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #e8dcc8;
+    border-radius: 8px;
+  }
+
+  .uf-products .filter-select option {
+    padding: 9px 12px;
+    border-radius: 6px;
+    color: #2d2a26;
+  }
+
+  .uf-products .filter-select option:hover,
+  .uf-products .filter-select option:focus {
+    background: #f5efe6;
+    outline: none;
+  }
+
+  .uf-products .filter-select option:checked {
+    font-weight: 600;
+    color: #b85c3f;
+  }
+
+  /* علامة الصح على آخر السطر */
+  .uf-products .filter-select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: #d97757;
+  }
+}
+
+.uf-products .btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: #2d2a26;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f5efe6;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.uf-products .btn-add:hover {
+  background: #1a1815;
+}
+
+/* ===== الرسائل ===== */
+.uf-products .alert {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.uf-products .alert.success {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.uf-products .alert.error {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* ===== شبكة المنتجات ===== */
+.uf-products .products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.uf-products .product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.uf-products .product-card:hover {
+  border-color: #d97757;
+}
+
+.uf-products .product-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 170px;
+  background: #faf7f2;
+  font-size: 3rem;
+  color: #e8dcc8;
+}
+
+.uf-products .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uf-products .product-status {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.uf-products .product-status.active {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.uf-products .product-status.inactive {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.uf-products .product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 16px 16px;
+}
+
+.uf-products .product-info h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2d2a26;
+  overflow-wrap: anywhere;
+}
+
+.uf-products .product-info h4 a:hover {
+  color: #b85c3f;
+}
+
+.uf-products .product-price {
+  margin: 2px 0 6px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #b85c3f;
+}
+
+.uf-products .product-meta {
+  font-size: 0.82rem;
+  color: #6b655c;
+  overflow-wrap: anywhere;
+}
+
+.uf-products .product-meta.out {
+  font-weight: 600;
+  color: #dc2626;
+}
+
+/* الأزرار دايماً بآخر الكرت، حتى لو الكروت مش نفس الطول */
+.uf-products .product-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.uf-products .btn-edit,
+.uf-products .btn-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.uf-products .btn-edit {
+  color: #b85c3f;
+}
+
+.uf-products .btn-edit:hover {
+  background: #d97757;
+  border-color: #d97757;
+  color: #fff;
+}
+
+.uf-products .btn-delete {
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.uf-products .btn-delete:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+}
+
+.uf-products .btn-delete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== التحميل والصفحة الفاضية ===== */
+.uf-products .products-loading,
+.uf-products .empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  color: #6b655c;
+}
+
+.uf-products .empty-state {
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+}
+
+.uf-products .products-loading i {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+  color: #d97757;
+}
+
+.uf-products .empty-state i {
+  margin-bottom: 14px;
+  font-size: 3rem;
+  color: #e8dcc8;
+}
+
+.uf-products .empty-state h3 {
+  margin-bottom: 4px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2d2a26;
+}
+
+.uf-products .empty-state .btn-add {
+  margin-top: 16px;
+}
+
+/* ===== الموبايل: الفلاتر والزر بعرض الشاشة ===== */
+@media (max-width: 768px) {
+  .uf-products .products-actions,
+  .uf-products .search-box,
+  .uf-products .btn-add {
+    flex: none;
+    width: 100%;
+  }
+
+  .uf-products .filter-select {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .uf-products .btn-add {
+    justify-content: center;
+  }
+}

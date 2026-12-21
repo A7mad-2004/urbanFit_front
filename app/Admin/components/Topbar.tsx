@@ -14,16 +14,12 @@ export default function Topbar({ toggleSidebar, title }: TopbarProps) {
         </button>
         <h1>{title}</h1>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-        <i className="fas fa-bell" style={{ color: '#6B655C' }}></i>
-        <div style={{ 
-          width: '40px', height: '40px', borderRadius: '50%', 
-          backgroundColor: '#D97757', color: '#fff', 
-          display: 'flex', alignItems: 'center', justifyContent: 'center', 
-          fontWeight: 'bold' 
-        }}>
-          A
+      <div className="topbar-right">
+        <div className="notification">
+          <i className="fas fa-bell"></i>
+          <span className="dot"></span>
         </div>
+        <div className="admin-avatar">A</div>
       </div>
     </div>
   );

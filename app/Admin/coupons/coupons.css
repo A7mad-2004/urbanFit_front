@@ -1,0 +1,18 @@
+/* الكوبونات: الباقي جاي من style.css (المنتجات) و orders.css (الطلبات) */
+
+/* بالجدول الأزرار على قد النص، مش بعرض الكرت */
+.uf-coupons .row-actions .btn-edit,
+.uf-coupons .row-actions .btn-delete {
+  flex: none;
+  padding: 7px 14px;
+}
+
+.uf-coupons .status.active {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.uf-coupons .status.ended {
+  background: #fee2e2;
+  color: #dc2626;
+}

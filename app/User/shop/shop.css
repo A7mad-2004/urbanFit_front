@@ -492,6 +492,11 @@
     align-items: stretch;
   }
 
+  /* بالعامود الـ 240px كانت تصير طول، فالبحث كان يطلع مربع كبير فاضي */
+  .uf-shop .filter-search {
+    flex: none;
+  }
+
   .uf-shop .filter-submit,
   .uf-shop .filter-reset {
     justify-content: center;

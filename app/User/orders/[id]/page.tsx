@@ -15,7 +15,7 @@ interface OrderDetails {
   id: number;
   status: string;
   total_amount: number;
-  created_at: string;
+  created_at: string | null; // في طلبات قديمة بالداتابيز بدون تاريخ
   items_count: number;
   address: string | null;
   payment_method: string | null;
@@ -156,7 +156,7 @@ function OrderDetailsPage() {
                   </h2>
                   <p className="order-date-detail">
                     <i className="fas fa-calendar-alt"></i>
-                    {order.created_at.slice(0, 10)}
+                    {order.created_at?.slice(0, 10) ?? "—"}
                   </p>
                 </div>
 

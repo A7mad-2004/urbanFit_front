@@ -1,0 +1,254 @@
+/* فورم المنتج (إضافة وتعديل) */
+
+.uf-products .product-form {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+}
+
+.uf-products .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.uf-products .form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.uf-products .label-text {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2d2a26;
+}
+
+.uf-products .required,
+.uf-products .field-error {
+  color: #dc2626;
+}
+
+.uf-products .field-error {
+  margin-top: 5px;
+  font-size: 0.8rem;
+}
+
+.uf-products .form-group input[type="text"],
+.uf-products .form-group input[type="number"],
+.uf-products .form-group textarea,
+.uf-products .form-group .filter-select {
+  width: 100%;
+}
+
+.uf-products .form-group input[type="text"],
+.uf-products .form-group input[type="number"],
+.uf-products .form-group textarea {
+  padding: 11px 14px;
+  background: #fff;
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.9rem;
+  color: #2d2a26;
+  transition: 0.3s;
+}
+
+.uf-products .form-group textarea {
+  display: block;
+  resize: vertical;
+}
+
+.uf-products .form-group input:focus,
+.uf-products .form-group textarea:focus {
+  border-color: #d97757;
+}
+
+/* ===== زر "موصى به" ===== */
+.uf-products .toggle {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.uf-products .toggle input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.uf-products .toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #d8cdbb;
+  border-radius: 13px;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.uf-products .toggle-slider::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.uf-products .toggle input:checked + .toggle-slider {
+  background: #d97757;
+}
+
+.uf-products .toggle input:checked + .toggle-slider::before {
+  transform: translateX(-20px);
+}
+
+.uf-products .toggle input:focus-visible + .toggle-slider {
+  outline: 2px solid #b85c3f;
+  outline-offset: 2px;
+}
+
+/* ===== رفع الصورة ===== */
+.uf-products .image-upload {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.uf-products .image-upload .field-error {
+  width: 100%;
+  margin-top: 0;
+}
+
+.uf-products .image-preview {
+  width: 130px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #6b655c;
+}
+
+.uf-products .image-preview img {
+  width: 130px;
+  height: 130px;
+  margin-bottom: 4px;
+  object-fit: cover;
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+}
+
+.uf-products .upload-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 200px;
+  min-height: 130px;
+  padding: 16px;
+  background: #faf7f2;
+  border: 1px dashed #d8c9b0;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #2d2a26;
+  transition: 0.3s;
+}
+
+.uf-products .upload-box:hover,
+.uf-products .upload-box:focus-within {
+  border-color: #d97757;
+}
+
+.uf-products .upload-box i {
+  margin-bottom: 6px;
+  font-size: 1.6rem;
+  color: #d97757;
+}
+
+.uf-products .upload-box small {
+  color: #6b655c;
+}
+
+.uf-products .upload-box input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ===== أزرار الحفظ والإلغاء ===== */
+.uf-products .form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e8dcc8;
+}
+
+.uf-products .btn-submit,
+.uf-products .btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.uf-products .btn-submit {
+  background: #2d2a26;
+  color: #f5efe6;
+}
+
+.uf-products .btn-submit:hover:not(:disabled) {
+  background: #1a1815;
+}
+
+.uf-products .btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.uf-products .btn-cancel {
+  background: #fff;
+  border-color: #e8dcc8;
+  color: #6b655c;
+}
+
+.uf-products .btn-cancel:hover {
+  border-color: #d97757;
+  color: #b85c3f;
+}
+
+@media (max-width: 768px) {
+  .uf-products .product-form {
+    padding: 16px;
+  }
+
+  .uf-products .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uf-products .btn-submit,
+  .uf-products .btn-cancel {
+    flex: 1;
+    padding: 11px 12px;
+  }
+}
