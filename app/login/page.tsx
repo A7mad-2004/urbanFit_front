@@ -61,12 +61,6 @@ function LoginForm() {
         }
       }, 1200);
     } catch (error: any) {
-      if (error.response?.status === 429) {
-        const seconds = Number(error.response.headers["retry-after"]);
-        setErrors({
-          timer: `خلصت محاولاتك، حاول بعد ${Math.ceil(seconds / 3600)} ساعة تقريباً`,
-        });
-      }
       // 3. التعامل مع الخطأ
       if (error.response?.status === 429) {
         // خلصت الـ 5 محاولات (throttle بالباك إند)
