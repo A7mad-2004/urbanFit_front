@@ -13,7 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "UrbanFit | متجر ملابس",
+  // كل صفحة بتحط اسمها بس، والقالب بيضيف "| UrbanFit" بعده
+  title: {
+    default: "UrbanFit | متجر ملابس",
+    template: "%s | UrbanFit",
+  },
   description: "تسوق أحدث تشكيلات UrbanFit",
   openGraph: {
     title: "UrbanFit",
